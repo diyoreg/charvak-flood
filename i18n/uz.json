@@ -6,10 +6,10 @@
   "html": {
     "lang": "Til", "canvas": "Chirchiq vodiysining 3D xaritasi", "places": "Aholi punktlari", "cover": "Chorvoq to‘g‘oni o‘pirilishi, Chirchiq vodiysining yuqoridan ko‘rinishi",
     "sub": "Dastlabki 24 soat modeli", "about": "Model haqida", "q": "Chiqayotgan suv", "v": "Suv omborida", "a": "Suv bosgan", "where": "Suv qayerga yetadi", "in": "Qancha vaqtda",
-    "map": "Xaritani boshqarish", "zin": "Yaqinlashtirish", "zout": "Uzoqlashtirish", "north": "Shimolga burish", "tilt": "Tepadan yoki qiya ko‘rinish", "homeLong": "To‘g‘onga qaytish", "home": "To‘g‘onga", "streets": "Toshkent ko‘chalari va tumanlari", "kDry": "suv bosmaydi", "kWill": "suv bosadi", "kWet": "suv ostida",
+    "map": "Xaritani boshqarish", "zin": "Yaqinlashtirish", "zout": "Uzoqlashtirish", "north": "Shimolga burish", "tilt": "Tepadan yoki qiya ko‘rinish", "homeLong": "To‘g‘onga qaytish", "home": "To‘g‘onga", "streets": "Toshkent ko‘chalari va tumanlari", "find": "Ko‘cha, mahalla yoki shaharni qidirish", "findHint": "Ko‘cha yoki tuman", "clear": "Tozalash", "kDry": "suv bosmaydi", "kWill": "suv bosadi", "kWet": "suv ostida",
     "time": "Vaqtni boshqarish", "after": "O‘pirilishdan keyingi vaqt", "list": "Shaharlar ro‘yxatini ochish", "hint": "Barcha shaharlarni ko‘rish uchun bosing", "back": "10 daqiqa orqaga", "fwd": "10 daqiqa oldinga", "speed": "Vaqt tezligi", "close": "Yopish",
     "gfx": "Grafika", "gfxLabel": "Grafika sifati", "controls": "Boshqaruv",
-    "keys": [["Xaritani surish", "chap tugma"], ["Og‘dirish va burish", "o‘ng tugma yoki Ctrl"], ["Yaqinlashtirish", "g‘ildirak, ikki marta bosish"], ["Pauza", "probel"], ["±10 daqiqa", "← →"], ["Toshkent ko‘chalari", "S"], ["Panellarni yashirish", "H"]],
+    "keys": [["Xaritani surish", "chap tugma"], ["Og‘dirish va burish", "o‘ng tugma yoki Ctrl"], ["Yaqinlashtirish", "g‘ildirak, ikki marta bosish"], ["Pauza", "probel"], ["±10 daqiqa", "← →"], ["Qidiruv", "F"], ["Toshkent ko‘chalari", "S"], ["Panellarni yashirish", "H"]],
     "more": "Barcha shaharlar: vaqt va chuqurlik", "other": "boshqa loyihalar"
   },
   "ui": {
@@ -20,7 +20,9 @@
     "intact": "To‘g‘on butun", "press": "«Boshlash» tugmasini bosing", "canals": "suv faqat kanallar bo‘yida", "entered": "suv kirdi, {d} m gacha, {v} km/soat", "eroding": "To‘g‘onni suv yuvyapti", "nextIn": "{n}: {t}dan keyin",
     "wave": "Keyingi joy: {n}", "waveIn": "suv {t}dan keyin yetadi", "lake": "Chordara", "end": "Suv Chordaraga yetib bordi", "endSub": "pasayyapti, {a} km² hali suv ostida", "loadFlow": "Oqim yuklanmoqda", "loadLand": "Relyef yuklanmoqda",
     "noGl": "WebGL 2 ishlaydigan brauzer kerak", "fail": "Ma’lumotlar yuklanmadi. Sahifani yangilang",
-    "depth": "Chuqurligi {d} m", "current": "oqim tezligi taxminan {v} km/soat", "still": "suv deyarli oqmayapti", "came": "{t}da yetib kelgan", "waterIn": "Suv {t}dan keyin keladi", "gone": "Suv ketib bo‘lgan", "never": "Bu yerga suv yetib kelmaydi", "alt": "balandligi {h} m", "maxDepth": "eng katta chuqurlik {d} m", "dPart": "{p}% uyni suv bosadi", "dDry": "suv yetib bormaydi"
+    "depth": "Chuqurligi {d} m", "current": "oqim tezligi taxminan {v} km/soat", "still": "suv deyarli oqmayapti", "came": "{t}da yetib kelgan", "waterIn": "Suv {t}dan keyin keladi", "gone": "Suv ketib bo‘lgan", "never": "Bu yerga suv yetib kelmaydi", "alt": "balandligi {h} m", "maxDepth": "eng katta chuqurlik {d} m", "dPart": "{p}% uyni suv bosadi", "dDry": "suv yetib bormaydi",
+    "stDry": "suv bosmaydi", "stPart": "qisman, {p}%", "stWet": "suv bosadi", "sumDry": "Ko‘chani suv bosmaydi", "sumPart": "Ko‘chaning {p} foizini suv bosadi", "sumWet": "Ko‘chani suv bosadi", "first": "suv {t}da yetib boradi", "upTo": "chuqurligi {d} m gacha", "tap": "uyingiz haqida bilish uchun ustiga bosing",
+    "findLoad": "Ko‘chalar yuklanmoqda", "none": "Hech narsa topilmadi. Nomini qisqaroq yozib ko‘ring yoki qo‘shni ko‘chani qidiring", "house": "Xaritada uy raqamlari yo‘q. Ko‘chani tanlang va uyingiz ustiga bosing"
   },
   "places": {
     "charvak": ["Chorvoq", "to‘g‘on yonidagi shaharcha"], "khodjikent": ["Xo‘jakent", "shaharcha"], "gazalkent": ["G‘azalkent", "shahar"], "iskandar": ["Iskandar", "shaharcha"], "chirchik": ["Chirchiq", "shahar"],
@@ -52,7 +54,7 @@
     "faqH": "Savollar",
     "faq": [
       ["Toshkentni suv bosadimi?", "Qisman. Eng ko‘p Chirchiq daryosiga yaqin tumanlar zarar ko‘radi: Bektemir, Yashnobod, Mirobod, Yangi Toshkent, Sergeli va Yangihayot. Qo‘yliqda chuqurlik 7,7 m ga yetadi. Mirzo Ulug‘bek va Yakkasaroy tumanlarini qisman suv bosadi, uylarning taxminan 10 foizi. Yunusobod, Olmazor, Shayxontohur, Uchtepa va Chilonzor tumanlariga suv yetib bormaydi. Markaz deyarli zarar ko‘rmaydi: {center}dan keyin kanallar bo‘yida sayoz suv paydo bo‘ladi va binolarning taxminan 4 foiziga yetadi."],
-      ["Uyimni suv bosadimi, qanday bilaman?", "3D xaritani oching va o‘ng pastdagi «Toshkent ko‘chalari va tumanlari» tugmasini bosing. Oq ko‘chalar quruq qoladi, sariqlarini suv bosadi, qizillari allaqachon suv ostida. Uyingiz ustiga bosing: xarita ko‘cha va tumanni, suv qancha vaqtda kelishini va eng katta chuqurlikni ko‘rsatadi."],
+      ["Uyimni suv bosadimi, qanday bilaman?", "3D xaritani oching va qidiruvga ko‘changiz nomini yozing: o‘zbekcha, ruscha yoki inglizcha. Oq ko‘chalar quruq qoladi, sariqlarini suv bosadi, qizillari allaqachon suv ostida. Uyingiz ustiga bosing: xarita ko‘cha va tumanni, suv qancha vaqtda kelishini va eng katta chuqurlikni ko‘rsatadi."],
       ["Suv Chorvoqdan Toshkentga qancha vaqtda yetib boradi?", "Qo‘yliqqa {kuylyuk}da, Bektemirga {bektemir}da, Sergeliga {sergeli}da."],
       ["Bu rasmiy prognozmi?", "Yo‘q. Model ochiq ma’lumotlar asosida tuzilgan, davlat idoralariga aloqasi yo‘q. U to‘g‘on o‘pirilishi ehtimolini baholamaydi."],
       ["Hisob qanchalik aniq?", "Vaqt o‘nlab daqiqaga, chuqurlik bir necha metrga farq qilishi mumkin. Eng yuqori suv sarfi bu yerda <a href=\"https://charvak-simulation.github.io/\">e’lon qilingan boshqa modeldagidan</a> taxminan 1,8 baravar ko‘p. Suvning Toshkentga yetib borish vaqti ikkalasida deyarli bir xil, Chinoz bo‘yicha esa farq bor: bu yerda taxminan 10 soat, u yerda taxminan 18 soat."]

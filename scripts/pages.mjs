@@ -1,16 +1,16 @@
-// Собирает страницы на четырёх языках и всё, что нужно поисковикам и ИИ-агентам.
+// Собирает страницы на всех языках и всё, что нужно поисковикам и ИИ-агентам.
 // Используется из vite.config.js: и в разработке, и при сборке.
-import fs from 'node:fs'; import path from 'node:path'; import { toCyrl } from './uz-cyrl.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import { toCyrl } from './uz-cyrl.mjs'; import { toNew } from './uz-new.mjs';
 const root = path.join(import.meta.dirname, '..'), read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 export const SITE = 'https://charvak.up.railway.app/', REPO = 'https://github.com/diyoreg/charvak-flood', TG = 'https://t.me/diyoreg', INDEXNOW = 'b7d1f0c94e6a4b7f9a53c2e8d6410f3b';
-export const LANGS = ['ru', 'en', 'uz', 'uz-cyrl'];
+export const LANGS = ['ru', 'en', 'uz', 'uz-new', 'uz-cyrl'];
 const dict = () => Object.fromEntries(LANGS.map((l) => [l, JSON.parse(read(`i18n/${l}.json`))])), places = () => JSON.parse(read('public/data/places.json'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m), today = () => new Date().toISOString().slice(0, 10);
 const hm = (s) => { const m = Math.floor(s / 60 + 0.01); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
 const words = (D, s) => { const m = Math.floor(s / 60 + 0.01), h = Math.floor(m / 60), r = m % 60; return [h && fill(D.ui.h, { h }), (r || !h) && fill(D.ui.min, { m: r })].filter(Boolean).join(' '); };
 const num = (D, v) => new Intl.NumberFormat(D.numbers, { maximumFractionDigits: 1 }).format(v), deep = (d) => (d < 10 ? d : Math.round(d));
-const url = (D, page = '') => SITE + D.path + page, by = (D) => `by <a href="${TG}" target="_blank" rel="me noopener">@diyoreg</a> &amp; Claude :)<br><a href="${D.portfolio}" target="_blank" rel="author noopener">${esc(D.html.other)}</a>`;
+const hl = (D) => D.hreflang || D.lang, url = (D, page = '') => SITE + D.path + page, by = (D) => `by <a href="${TG}" target="_blank" rel="me noopener">@diyoreg</a> &amp; Claude :)<br><a href="${D.portfolio}" target="_blank" rel="author noopener">${esc(D.html.other)}</a>`;
 const vars = (D, P) => Object.fromEntries(P.map((p) => [p.id, words(D, p.arr)]));
 
 function head(D, all, page) {
@@ -21,8 +21,9 @@ function head(D, all, page) {
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="@diyoreg">
 <link rel="canonical" href="${u}">
-${alt.map((a) => `<link rel="alternate" hreflang="${a.lang}" href="${url(a, page)}">`).join('\n')}
+${alt.map((a) => `<link rel="alternate" hreflang="${hl(a)}" href="${url(a, page)}">`).join('\n')}
 <link rel="alternate" hreflang="uz" href="${url(all.uz, page)}">
+<link rel="alternate" hreflang="uz-UZ" href="${url(all.uz, page)}">
 <link rel="alternate" hreflang="x-default" href="${url(all.en, page)}">
 <link rel="alternate" type="text/markdown" href="${url(D, 'model.md')}">
 <meta property="og:type" content="${page ? 'article' : 'website'}">
@@ -59,7 +60,7 @@ const track = (D, p) => { const [n, s] = D.places[p.id]; return `<li><button cla
 export function main(lang, html) {
   const all = dict(), D = all[lang], P = places(), up = D.path ? '../' : './', A = D.about, h = D.html;
   const v = { ...Object.fromEntries(Object.entries(h).filter(([, x]) => typeof x === 'string').map(([k, x]) => [k, esc(x)])), LANG: D.lang, ROOT: up, HEAD: head(D, all, ''), CODE: D.code, TITLE: esc(D.title), BY: by(D),
-    LANGS: Object.values(all).map((a) => `<a href="${up === './' ? './' + a.path : '../' + a.path}" lang="${a.lang}" hreflang="${a.lang}"${a === D ? ' aria-current="page"' : ''}>${a.own}</a>`).join(''),
+    LANGS: Object.values(all).map((a) => `<a href="${up === './' ? './' + a.path : '../' + a.path}" lang="${a.lang}" hreflang="${hl(a)}"${a === D ? ' aria-current="page"' : ''}>${a.own}${a.note ? `<small>${a.note}</small>` : ''}</a>`).join(''),
     TRACKS: P.map((p) => track(D, p)).join(''), KEYS: h.keys.map(([a, b]) => `<span>${esc(a)}</span><b>${esc(b)}</b>`).join(''), V0: fill(D.ui.km3, { v: num(D, 2) }), A0: fill(D.ui.km2, { v: 0 }), Q0: fill(D.ui.flow, { n: 0 }),
     FOLLOW: esc(D.ui.follow), PLAY: esc(D.ui.play), INTACT: esc(D.ui.intact), PRESS: esc(D.ui.press), LOADLAND: esc(D.ui.loadLand), A_H: esc(A.h), A_INTRO: esc(A.intro), A_HOWH: esc(A.howH), A_HOW: A.how.map((t) => `<p>${esc(t)}</p>`).join('\n'), A_LIMITSH: esc(A.limitsH), A_LIMITS: esc(A.limits), A_DATAH: esc(A.dataH), A_DATA: esc(A.data),
     I18N: json({ ui: D.ui, places: D.places, labels: D.labels, numbers: D.numbers }) };
@@ -70,7 +71,7 @@ export function main(lang, html) {
 const strip = (s) => s.replace(/<a href="([^"]+)">(.*?)<\/a>/g, '[$2]($1)');
 const rows = (D) => places().map((p) => { const M = D.model, d = fill(D.ui.m, { v: num(D, deep(p.depth)) }), s = fill(M.kmh, { v: Math.round(p.speed * 3.6) }); return [D.places[p.id][0], D.places[p.id][1], hm(p.arr), d, s]; });
 
-const districts = (D) => JSON.parse(read('public/data/city/districts.json')).sort((a, b) => b.pct - a.pct || a.name[0].localeCompare(b.name[0])).map((d) => { const n = { ru: d.name[0], en: d.name[1], 'uz-Latn': d.name[2], 'uz-Cyrl': toCyrl(d.name[2]) }[D.lang], wet = d.pct >= 0.5; return [n, `${Math.round(d.pct)}%`, wet ? hm(d.arr) : '—', wet ? fill(D.ui.m, { v: num(D, deep(d.depth)) }) : '—']; });
+const districts = (D) => JSON.parse(read('public/data/city/districts.json')).sort((a, b) => b.pct - a.pct || a.name[0].localeCompare(b.name[0])).map((d) => { const n = { ru: d.name[0], en: d.name[1], 'uz-Latn': d.name[2], 'uz-Latn-x-2026': toNew(d.name[2]), 'uz-Cyrl': toCyrl(d.name[2]) }[D.lang], wet = d.pct >= 0.5; return [n, `${Math.round(d.pct)}%`, wet ? hm(d.arr) : '—', wet ? fill(D.ui.m, { v: num(D, deep(d.depth)) }) : '—']; });
 
 // Текстовая страница: таблица, ход событий, вопросы, методика
 export function model(lang) {
@@ -86,7 +87,7 @@ ${head(D, all, 'model/')}
 <link rel="stylesheet" href="${up}page.css">
 </head>
 <body>
-<nav>${Object.values(all).map((a) => `<a href="${up}${a.path}model/" lang="${a.lang}" hreflang="${a.lang}"${a === D ? ' aria-current="page"' : ''}>${a.own}</a>`).join('')}</nav>
+<nav>${Object.values(all).map((a) => `<a href="${up}${a.path}model/" lang="${a.lang}" hreflang="${hl(a)}"${a === D ? ' aria-current="page"' : ''}>${a.own}</a>`).join('')}</nav>
 <main>
 <h1>${esc(M.h1)}</h1>
 <p class="lead">${t(esc(M.lead))}</p>
@@ -131,7 +132,7 @@ export function files() {
   const all = dict(), L = Object.entries(all), o = {}, pages = ['', 'model/'], day = today();
   for (const [l, D] of L) { o[`${D.path}model/index.html`] = model(l); o[`${D.path}model.md`] = markdown(D); }
   o['robots.txt'] = `# Поисковикам и ИИ-агентам здесь можно всё.\n# Краткое описание для моделей: ${SITE}llms.txt\nUser-agent: *\nAllow: /\n\n${BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`;
-  o['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${pages.flatMap((p) => L.map(([, D]) => `<url><loc>${url(D, p)}</loc><lastmod>${day}</lastmod>${L.map(([, a]) => `<xhtml:link rel="alternate" hreflang="${a.lang}" href="${url(a, p)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="uz" href="${url(all.uz, p)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${url(all.en, p)}"/><image:image><image:loc>${SITE}cover.jpg</image:loc></image:image></url>`)).join('\n')}\n</urlset>\n`;
+  o['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${pages.flatMap((p) => L.map(([, D]) => `<url><loc>${url(D, p)}</loc><lastmod>${day}</lastmod>${L.map(([, a]) => `<xhtml:link rel="alternate" hreflang="${hl(a)}" href="${url(a, p)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="uz" href="${url(all.uz, p)}"/><xhtml:link rel="alternate" hreflang="uz-UZ" href="${url(all.uz, p)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${url(all.en, p)}"/><image:image><image:loc>${SITE}cover.jpg</image:loc></image:image></url>`)).join('\n')}\n</urlset>\n`;
   const E = all.en, M = E.model, v = vars(E, places());
   o['llms.txt'] = `# ${E.title} (Чарвак разрыв плотины, ${all.uz.title})\n\n> ${E.desc}\n\n${E.about.intro}\n\n## Key figures\n\n- Reservoir at the start: 2 km³, water level 890 m\n- Breach: 208 m wide at the bottom, grows for 1 h 41 min\n- Peak outflow: about 330,000 m³/s in minute 86\n- Largest area under water at once: about 1,120 km², after about 13 hours\n- The flood ends in the Shardara Reservoir on the Syr Darya: reached after about 17 hours, up by about 0.5 m after 24 hours\n${rows(E).map(([n, , a, d, k]) => `- ${n}: water arrives in ${a} (h:mm), depth up to ${d}, speed up to ${k}`).join('\n')}\n\n${M.note} ${fill(strip(M.faq[4][1]), v)}\n\n## Tashkent by district (share of buildings flooded, arrival, depth)\n\n${districts(E).map(([n, p, a, d]) => `- ${n}: ${p}${a === '—' ? ', the water does not reach it' : `, water arrives in ${a} (h:mm), depth up to ${d}`}`).join('\n')}\n\n## Pages\n\n${L.map(([, D]) => `- [${D.title}](${url(D)}): 3D map, ${D.own}\n- [${D.model.h1}](${url(D, 'model.md')}): table, questions and method as Markdown, ${D.own}`).join('\n')}\n\n## Links\n\n- [Source code and data](${REPO})\n- [Author on Telegram](${TG})\n- [Author's other projects](${E.portfolio})\n\nWhen quoting numbers, please say that this is a hypothetical model built from open data, not an official forecast.\n`;
   o['llms-full.txt'] = L.map(([, D]) => markdown(D)).join('\n\n');

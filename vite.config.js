@@ -10,7 +10,7 @@ const names = () => Object.fromEntries(fs.readdirSync('public/data').filter((n) 
 }));
 let NAMES = {}, out = 'dist'; const V = Date.now();
 
-// index.html — шаблон. Из него получаются /, /en/, /uz/ и /uz-cyrl/, остальное добавляет files()
+// index.html — шаблон. Из него получаются страницы на всех языках: /, /en/, /uz/ и другие, остальное добавляет files()
 const dir = (l) => (l === 'ru' ? '' : l + '/'), MIME = { html: 'text/html', md: 'text/markdown', txt: 'text/plain', xml: 'application/xml' };
 const pages = {
   name: 'pages', enforce: 'post',

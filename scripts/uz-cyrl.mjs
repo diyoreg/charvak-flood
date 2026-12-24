@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 
 // Остаётся латиницей: имена собственные, лицензии, теги и адреса, подстановки {t}
-const KEEP = /<[^>]+>|\{\w+\}|https?:\/\/\S+|Copernicus|Sentinel|OpenStreetMap|Overture Maps Foundation|WorldCover|ETOPO|NOAA|NASA|Blue Marble|Airbus Defence and Space GmbH|Froehlich|DLR e\.V\.|GLO|DEM|ESA|ODbL|CC BY 4\.0|WebGL|Ctrl|3D|(?<![\p{L}‘’])H(?![\p{L}‘’])/gu;
+export const KEEP = /<[^>]+>|\{\w+\}|https?:\/\/\S+|Copernicus|Sentinel|OpenStreetMap|Overture Maps Foundation|WorldCover|ETOPO|NOAA|NASA|Blue Marble|Airbus Defence and Space GmbH|Froehlich|DLR e\.V\.|GLO|DEM|ESA|ODbL|CC BY 4\.0|WebGL|Ctrl|3D|(?<![\p{L}‘’])H(?![\p{L}‘’])/gu;
 // Слова, где простая замена букв даёт неверное написание (начало слова → кириллица)
 const WORDS = { relyef: 'рельеф', modeli: 'модели', modelda: 'моделда', model: 'модель', iyul: 'июль', 'e’lon': 'эълон', kanalizatsiya: 'канализация', panel: 'панел', ssenariy: 'сценарий' };
 const UNITS = { m: 'м', km: 'км', s: 'с' };

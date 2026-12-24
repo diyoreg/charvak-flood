@@ -156,5 +156,7 @@ for p in seq:
 head=dict(lines=[[l[0] for l in LN],[l[1] for l in LN],[len(l[2]) for l in LN]],areas=[list(v) for v in zip(*A)],dist=[{**{k:v for k,v in r.items() if k!='ring'},'ring':[len(o) for o in r['ring']]} for r in R],n=sum(map(len,seq)))
 def i32(a): v=np.concatenate(a).astype('<i4'); v=(v<<1)^(v>>31); return b''.join(((v>>s)&255).astype('u1').tobytes() for s in (0,8,16))
 H=json.dumps(head,separators=(',',':')).encode(); open(out+'/geo.bin','wb').write(struct.pack('<I',len(H))+H+i32(dx)+i32(dz)+i32(dh)); print('geo.bin',round(pack(out+'/geo.bin')/1e3),'КБ, точек',head['n'])
-for i,l in enumerate(('ru','en','uz')): open(f'{out}/{l}.bin','w').write('\n'.join(t[i] for t in N)); print(l,round(pack(f'{out}/{l}.bin')/1e3),'КБ')
+# «c-4», «Ц2», «Chrchiq» и потерянные скобки в исходных названиях
+def neat(s,i): s=re.sub(r'(?i)\b[cц]-?(?=\d)','Ц-' if i==0 else 'C-',s); s=re.sub(r'(?<=\w)\(',' (',s); s=s.replace('Chrchiq','Chirchiq'); return s+')'*(s.count('(')-s.count(')'))
+for i,l in enumerate(('ru','en','uz')): open(f'{out}/{l}.bin','w').write('\n'.join(neat(t[i],i) for t in N)); print(l,round(pack(f'{out}/{l}.bin')/1e3),'КБ')
 json.dump(N,open(work+'/city_names.json','w'),ensure_ascii=False,indent=0)

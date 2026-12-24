@@ -46,6 +46,9 @@ addEventListener('error', (e) => {
   <ol id="tracks">{{TRACKS}}</ol>
 </aside>
 
+<form id="find" class="card" role="search"><svg viewBox="0 0 24 24"><path d="M10.500 4a6.500 6.500 0 1 0 3.900 11.700l4.200 4.200 1.400-1.400-4.200-4.200A6.500 6.500 0 0 0 10.500 4Zm0 2a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9Z"/></svg><input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" aria-label="{{find}}" placeholder="{{findHint}}"><button type="button" id="wipe" aria-label="{{clear}}" hidden><svg viewBox="0 0 24 24"><path d="m6.400 5 5.600 5.600L17.600 5 19 6.400 13.400 12l5.600 5.600-1.400 1.400-5.600-5.600L6.400 19 5 17.600l5.600-5.600L5 6.400z"/></svg></button></form>
+<ul id="found" class="card" role="listbox" aria-label="{{find}}" hidden></ul>
+
 <details id="lang"><summary aria-label="{{lang}}" title="{{lang}}">{{CODE}}</summary><nav class="card" aria-label="{{lang}}">{{LANGS}}</nav></details>
 
 <nav id="map" aria-label="{{map}}">

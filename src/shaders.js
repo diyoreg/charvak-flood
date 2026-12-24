@@ -172,6 +172,7 @@ uniform float uW[10],uA[10],uDash,uPx; in vec3 vP; in float vS,vL; flat in int v
 void main(){
   float a=uA[vK],hw=uW[vK],x=abs(vS); if(a<.01) discard; float core=1.-smoothstep(hw-.6,hw+.5,x),rim=1.-smoothstep(hw,hw+1.7,x); vec3 c=vec3(.97);
   if(vK==9){ c=vec3(.62,.86,1.); a*=smoothstep(.0,.06,fract(vL/uDash))*(1.-smoothstep(.56,.62,fract(vL/uDash))); }
-  else { vec2 u=wuv(sc(vP.xz)); if(u.y>0.){ float ar=texelFetch(uArr,ivec2(u*vec2(textureSize(uArr,0))),0).r; if(ar<29000.) c=uT>=ar&&level(u)-vP.y>.05?vec3(1.,.33,.24):vec3(1.,.82,.22); } }
+  else if(vK==7) c=vec3(.62,.86,1.);
+  else { vec2 u=wuv(sc(vP.xz)); if(u.y>0.){ float ar=texelFetch(uArr,ivec2(u*vec2(textureSize(uArr,0))),0).r; vec4 pk=texelFetch(uPeak,ivec2(u*vec2(textureSize(uPeak,0))),0); if(ar<29000.&&pk.x+pk.y-vP.y>.05) c=uT>=ar&&level(u)-vP.y>.05?vec3(1.,.33,.24):vec3(1.,.82,.22); } }
   a*=1.-smoothstep(1.,1.5,distance(vP,uCam)/uPx); o=vec4(mix(vec3(.04),c,core),max(core*.95,rim*.5)*a);
 }`;

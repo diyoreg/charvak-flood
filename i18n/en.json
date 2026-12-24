@@ -6,10 +6,10 @@
   "html": {
     "lang": "Language", "canvas": "3D map of the Chirchik valley", "places": "Towns", "cover": "Charvak dam breach seen from above the Chirchik valley",
     "sub": "The first 24 hours, modelled", "about": "About the model", "q": "Breach outflow", "v": "In the reservoir", "a": "Flooded", "where": "Where the water goes", "in": "Arrives in",
-    "map": "Map controls", "zin": "Zoom in", "zout": "Zoom out", "north": "Face north", "tilt": "Top-down or tilted view", "homeLong": "Back to the dam", "home": "Back to the dam", "streets": "Streets and districts of Tashkent", "kDry": "stays dry", "kWill": "will flood", "kWet": "under water",
+    "map": "Map controls", "zin": "Zoom in", "zout": "Zoom out", "north": "Face north", "tilt": "Top-down or tilted view", "homeLong": "Back to the dam", "home": "Back to the dam", "streets": "Streets and districts of Tashkent", "find": "Search for a street, neighbourhood or town", "findHint": "Street or district", "clear": "Clear", "kDry": "stays dry", "kWill": "will flood", "kWet": "under water",
     "time": "Time controls", "after": "Time since the breach", "list": "Open the list of towns", "hint": "Tap to see all the towns", "back": "Back 10 minutes", "fwd": "Forward 10 minutes", "speed": "Playback speed", "close": "Close",
     "gfx": "Graphics", "gfxLabel": "Graphics quality", "controls": "Controls",
-    "keys": [["Move the map", "left button"], ["Tilt and rotate", "right button or Ctrl"], ["Zoom in", "wheel, double click"], ["Pause", "space"], ["±10 minutes", "← →"], ["Tashkent streets", "S"], ["Hide panels", "H"]],
+    "keys": [["Move the map", "left button"], ["Tilt and rotate", "right button or Ctrl"], ["Zoom in", "wheel, double click"], ["Pause", "space"], ["±10 minutes", "← →"], ["Search", "F"], ["Tashkent streets", "S"], ["Hide panels", "H"]],
     "more": "Arrival times and depths for every town", "other": "other projects"
   },
   "ui": {
@@ -20,7 +20,9 @@
     "intact": "The dam is intact", "press": "Press play to start", "canals": "water only along the canals", "entered": "water is in, up to {d} m, {v} km/h", "eroding": "The dam is eroding", "nextIn": "{n} in {t}",
     "wave": "Next: {n}", "waveIn": "water arrives in {t}", "lake": "Shardara", "end": "The water has reached Shardara", "endSub": "receding, {a} km² still under water", "loadFlow": "Loading the flood", "loadLand": "Loading terrain",
     "noGl": "This page needs a browser with WebGL 2", "fail": "Could not load the data. Please reload the page",
-    "depth": "{d} m deep", "current": "current about {v} km/h", "still": "almost still water", "came": "arrived after {t}", "waterIn": "Water in {t}", "gone": "The water has gone", "never": "Water never gets here", "alt": "elevation {h} m", "maxDepth": "up to {d} m deep at the peak", "dPart": "{p}% of buildings flood", "dDry": "stays dry"
+    "depth": "{d} m deep", "current": "current about {v} km/h", "still": "almost still water", "came": "arrived after {t}", "waterIn": "Water in {t}", "gone": "The water has gone", "never": "Water never gets here", "alt": "elevation {h} m", "maxDepth": "up to {d} m deep at the peak", "dPart": "{p}% of buildings flood", "dDry": "stays dry",
+    "stDry": "stays dry", "stPart": "partly, {p}%", "stWet": "floods", "sumDry": "This street stays dry", "sumPart": "{p}% of this street floods", "sumWet": "This street floods", "first": "first water {t} after the breach", "upTo": "up to {d} m deep", "tap": "tap your home to check it",
+    "findLoad": "Loading streets", "none": "Nothing found. Try a shorter name or a street nearby", "house": "The map has no house numbers. Pick the street, then tap your home"
   },
   "places": {
     "charvak": ["Charvak", "settlement by the dam"], "khodjikent": ["Khodjikent", "settlement"], "gazalkent": ["Gazalkent", "town"], "iskandar": ["Iskandar", "settlement"], "chirchik": ["Chirchik", "city"],
@@ -52,7 +54,7 @@
     "faqH": "Questions",
     "faq": [
       ["Would Tashkent be flooded?", "Partly. The districts near the Chirchik river are hit hardest: Bektemir, Yashnabad, Mirabad, Yangi Tashkent, Sergeli and Yangihayot. In Kuylyuk the water gets up to 7.7 m deep. Mirzo Ulugbek and Yakkasaray are flooded in part, about one building in ten. The water does not reach the Yunusabad, Almazar, Shaykhantakhur, Uchtepa and Chilanzar districts. The centre is hardly touched: after {center} shallow water appears along the canals and reaches about 4% of the buildings."],
-      ["Would my home be flooded?", "Open the 3D map and press the “Streets and districts of Tashkent” button at the bottom right. White streets stay dry, yellow ones will flood, red ones are already under water. Click your home to see the street, the district, when the water arrives and how deep it gets."],
+      ["Would my home be flooded?", "Open the 3D map and search for your street in English, Russian or Uzbek. White streets stay dry, yellow ones will flood, red ones are already under water. Click your home to see the street, the district, when the water arrives and how deep it gets."],
       ["How long would the water take to get from Charvak to Tashkent?", "{kuylyuk} to Kuylyuk, {bektemir} to Bektemir and {sergeli} to Sergeli."],
       ["Is this an official forecast?", "No. The model is built from open data and has no connection to any government agency. It does not estimate how likely a failure is."],
       ["How accurate is it?", "Arrival times can be off by tens of minutes and depths by metres. Peak outflow here is about 1.8 times higher than in <a href=\"https://charvak-simulation.github.io/\">another published model</a>. The two agree closely on Tashkent but not on Chinaz: about 10 hours here, about 18 there."]

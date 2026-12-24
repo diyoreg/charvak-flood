@@ -1,0 +1,305 @@
+{
+  "lang": "uz-Latn-x-2026",
+  "hreflang": "uz-Latn-UZ",
+  "path": "uz-new/",
+  "code": "ÖZ",
+  "own": "Özbekça",
+  "note": "yangi alifbo",
+  "portfolio": "https://diyoreg.com/uz#work",
+  "og": "uz_UZ",
+  "numbers": "ru-RU",
+  "title": "Çorvoq töğoni öpirilişi",
+  "desc": "Çorvoq töğoni öpirilsa, Toşkentni suv bosadimi? 3D xaritada dastlabki 24 soat: suv Çirçiq vodiysidagi şaharlarga qaçon yetib boradi, qança çuqur böladi.",
+  "keywords": "Çorvoq, Çorvoq suv ombori, Çorvoq töğoni, Çorvoq yorilsa nima böladi, töğon öpirilişi, Toşkentni suv bosişi, Çirçiq daryosi, suv toşqini xaritasi",
+  "html": {
+    "lang": "Til",
+    "canvas": "Çirçiq vodiysining 3D xaritasi",
+    "places": "Aholi punktlari",
+    "cover": "Çorvoq töğoni öpirilişi, Çirçiq vodiysining yuqoridan körinişi",
+    "sub": "Dastlabki 24 soat modeli",
+    "about": "Model haqida",
+    "q": "Çiqayotgan suv",
+    "v": "Suv omborida",
+    "a": "Suv bosgan",
+    "where": "Suv qayerga yetadi",
+    "in": "Qança vaqtda",
+    "map": "Xaritani boşqariş",
+    "zin": "Yaqinlaştiriş",
+    "zout": "Uzoqlaştiriş",
+    "north": "Şimolga buriş",
+    "tilt": "Tepadan yoki qiya köriniş",
+    "homeLong": "Töğonga qaytiş",
+    "home": "Töğonga",
+    "streets": "Toşkent köçalari va tumanlari",
+    "find": "Köça, mahalla yoki şaharni qidiriş",
+    "findHint": "Köça yoki tuman",
+    "clear": "Tozalaş",
+    "kDry": "suv bosmaydi",
+    "kWill": "suv bosadi",
+    "kWet": "suv ostida",
+    "time": "Vaqtni boşqariş",
+    "after": "Öpirilişdan keyingi vaqt",
+    "list": "Şaharlar röyxatini oçiş",
+    "hint": "Barça şaharlarni köriş uçun bosing",
+    "back": "10 daqiqa orqaga",
+    "fwd": "10 daqiqa oldinga",
+    "speed": "Vaqt tezligi",
+    "close": "Yopiş",
+    "gfx": "Grafika",
+    "gfxLabel": "Grafika sifati",
+    "controls": "Boşqaruv",
+    "keys": [
+      [
+        "Xaritani suriş",
+        "çap tugma"
+      ],
+      [
+        "Oğdiriş va buriş",
+        "öng tugma yoki Ctrl"
+      ],
+      [
+        "Yaqinlaştiriş",
+        "ğildirak, ikki marta bosiş"
+      ],
+      [
+        "Pauza",
+        "probel"
+      ],
+      [
+        "±10 daqiqa",
+        "← →"
+      ],
+      [
+        "Qidiruv",
+        "F"
+      ],
+      [
+        "Toşkent köçalari",
+        "S"
+      ],
+      [
+        "Panellarni yaşiriş",
+        "H"
+      ]
+    ],
+    "more": "Barça şaharlar: vaqt va çuqurlik",
+    "other": "boşqa loyihalar"
+  },
+  "ui": {
+    "m": "{v} m",
+    "km2": "{v} km²",
+    "km3": "{v} km³",
+    "flow": "{n} m³/s",
+    "flowK": "{k} ming m³/s",
+    "h": "{h} soat",
+    "min": "{m} daqiqa",
+    "speeds": [
+      [
+        "Real vaqt",
+        "Real vaqtda"
+      ],
+      [
+        "1 daq/s",
+        "Soniyasiga bir daqiqa"
+      ],
+      [
+        "5 daq/s",
+        "Soniyasiga beş daqiqa"
+      ],
+      [
+        "15 daq/s",
+        "Soniyasiga ön beş daqiqa"
+      ]
+    ],
+    "gfx": [
+      "Avto",
+      "Yengil",
+      "Örtaça",
+      "Yuqori"
+    ],
+    "depthTo": "{d} m gaça, {s}",
+    "dry": "deyarli suv bosmaydi",
+    "arriveIn": "Suv {t}da yetib boradi",
+    "follow": "Tölqinni kuzatiş",
+    "following": "Kuzatilmoqda",
+    "play": "Boşlaş",
+    "pause": "Pauza",
+    "intact": "Töğon butun",
+    "press": "«Boşlaş» tugmasini bosing",
+    "canals": "suv faqat kanallar böyida",
+    "entered": "suv kirdi, {d} m gaça, {v} km/soat",
+    "eroding": "Töğonni suv yuvyapti",
+    "nextIn": "{n}: {t}dan keyin",
+    "wave": "Keyingi joy: {n}",
+    "waveIn": "suv {t}dan keyin yetadi",
+    "lake": "Çordara",
+    "end": "Suv Çordaraga yetib bordi",
+    "endSub": "pasayyapti, {a} km² hali suv ostida",
+    "loadFlow": "Oqim yuklanmoqda",
+    "loadLand": "Relyef yuklanmoqda",
+    "noGl": "WebGL 2 işlaydigan brauzer kerak",
+    "fail": "Ma’lumotlar yuklanmadi. Sahifani yangilang",
+    "depth": "Çuqurligi {d} m",
+    "current": "oqim tezligi taxminan {v} km/soat",
+    "still": "suv deyarli oqmayapti",
+    "came": "{t}da yetib kelgan",
+    "waterIn": "Suv {t}dan keyin keladi",
+    "gone": "Suv ketib bölgan",
+    "never": "Bu yerga suv yetib kelmaydi",
+    "alt": "balandligi {h} m",
+    "maxDepth": "eng katta çuqurlik {d} m",
+    "dPart": "{p}% uyni suv bosadi",
+    "dDry": "suv yetib bormaydi",
+    "stDry": "suv bosmaydi",
+    "stPart": "qisman, {p}%",
+    "stWet": "suv bosadi",
+    "sumDry": "Köçani suv bosmaydi",
+    "sumPart": "Köçaning {p} foizini suv bosadi",
+    "sumWet": "Köçani suv bosadi",
+    "first": "suv {t}da yetib boradi",
+    "upTo": "çuqurligi {d} m gaça",
+    "tap": "uyingiz haqida biliş uçun ustiga bosing",
+    "findLoad": "Köçalar yuklanmoqda",
+    "none": "Heç narsa topilmadi. Nomini qisqaroq yozib köring yoki qöşni köçani qidiring",
+    "house": "Xaritada uy raqamlari yöq. Köçani tanlang va uyingiz ustiga bosing"
+  },
+  "places": {
+    "charvak": [
+      "Çorvoq",
+      "töğon yonidagi şaharça"
+    ],
+    "khodjikent": [
+      "Xöjakent",
+      "şaharça"
+    ],
+    "gazalkent": [
+      "Ğazalkent",
+      "şahar"
+    ],
+    "iskandar": [
+      "Iskandar",
+      "şaharça"
+    ],
+    "chirchik": [
+      "Çirçiq",
+      "şahar"
+    ],
+    "yangibazar": [
+      "Yangibozor",
+      "şaharça"
+    ],
+    "kibray": [
+      "Qibray",
+      "şaharça"
+    ],
+    "dustlik": [
+      "Döstlik",
+      "şaharça"
+    ],
+    "kuylyuk": [
+      "Qöyliq",
+      "Toşkent"
+    ],
+    "bektemir": [
+      "Bektemir",
+      "Toşkent"
+    ],
+    "sergeli": [
+      "Sergeli",
+      "Toşkent"
+    ],
+    "center": [
+      "Toşkent markazi",
+      "şahar aholisi 3 mln dan ortiq"
+    ],
+    "zangiata": [
+      "Zangiota",
+      "şaharça"
+    ],
+    "chinaz": [
+      "Çinoz",
+      "şahar"
+    ],
+    "sirdaryo": [
+      "Sirdaryo",
+      "şahar",
+      "Sirdaryo şahri"
+    ]
+  },
+  "labels": {
+    "tashkent": "Toşkent",
+    "reservoir": "Çorvoq suv ombori",
+    "brichmulla": "Burçmulla",
+    "chimgan": "Çimyon",
+    "parkent": "Parkent",
+    "yangiyul": "Yangiyöl",
+    "chardara": "Çordara suv ombori"
+  },
+  "about": {
+    "h": "Model haqida",
+    "intro": "Bu faraziy ssenariy: prognoz ham, rasmiy xavf xaritasi ham emas. Töğon mustahkamlik zaxirasi bilan loyihalangan, model unga xavf borligini bildirmaydi. U faqat «öpirilsa, nima bölardi?» degan savolga javob beradi.",
+    "howH": "Qanday hisoblangan",
+    "how": [
+      "Oqim sayoz suvning ikki ölçamli tenglamalari böyiça hisoblangan. Hisob töri katagining tomoni 30 m, jami 34 mln katak, bir sutka 161 ming vaqt qadamiga bölingan. Suv haqiqiy relyef böylab oqadi, uni binolar, dalalar va daryo özani sekinlaştiradi.",
+      "Hisob boşida ombordagi suv sathi 890 m, hajmi 2 km³. Öpirilgan joy 1 soat 41 daqiqa davomida kengayadi, tubining eni 208 m ga yetadi (Froehlich formulalari, 2008). Eng yuqori suv sarfi taxminan 330 ming m³/s. Boşqa hisob-kitoblarda u kamroq, 180 ming atrofida, şuning uçun bu yerdagi çuqurliklar yuqori çegaraga yaqinroq."
+    ],
+    "limitsH": "Nimalar soddalaştirilgan",
+    "limits": "Çorvoq va Çordara suv omborlari hamda Sirdaryo tubining oçiq ölçovlari yöq. Omborlar tubi qirğoq çiziği va pasportdagi hajm böyiça tiklangan, Sirdaryo özani taxminiy olingan. Köpriklar, quyi oqimdagi boşqa töğonlar, yomğir kanalizatsiyasi va suv oqizib keladigan qoldiqlar hisobga olinmagan. Suvning yetib boriş vaqti önlab daqiqaga, çuqurlik bir neça metrga farq qilişi mumkin, şuning uçun suv çegarasidagi qöşni uylardan qaysi birini suv bosişini model aniq ayta olmaydi. Köça nomlari va tuman çegaralari oçiq xaritalardan olingan, ularda xatolar uçraydi. Ayrim uylarning balandligi maydoniga qarab taxmin qilingan. Oçiq xaritalarda uylari çizilmagan qişloqlarda uylar yer qoplami xaritasiga qarab joylaştirilgan.",
+    "dataH": "Ma’lumotlar",
+    "data": "Relyef: Copernicus DEM GLO‑30 © DLR e.V. 2010–2014, © Airbus Defence and Space GmbH 2014–2018, Yevropa Ittifoqi va ESA taqdim etgan. Surat: Copernicus Sentinel‑2, 2025-yil 4-iyul. Binolar, köçalar, tumanlar va nomlar: © OpenStreetMap iştirokçilari, Overture Maps Foundation (ODbL). Yer qoplami: ESA WorldCover 2021 (CC BY 4.0). Xarita atrofidagi yerlar: relyefi ETOPO 2022 (NOAA), ranglari Blue Marble (NASA)."
+  },
+  "model": {
+    "title": "Çorvoq töğoni öpirilsa, nima böladi: şaharlar böyiça vaqt va çuqurlik",
+    "desc": "Çorvoq töğoni öpirilsa, suv Çirçiq, Toşkent va Çinozga qaçon yetib boradi? 15 ta joy böyiça jadval, çuqurlik, oqim tezligi, hisoblaş usuli va manbalar.",
+    "h1": "Çorvoq töğoni öpirilsa, nima böladi",
+    "lead": "Hisob-kitobga köra, suv Ğazalkentga {gazalkent}da, Çirçiqqa {chirchik}da, Toşkent janubidagi Qöyliqqa {kuylyuk}da yetib boradi. Bu faraziy ssenariy, prognoz emas.",
+    "open": "3D xaritani oçiş",
+    "tableH": "Suv qaçon yetib boradi",
+    "cols": [
+      "Joy",
+      "Vaqt, soat:daqiqa",
+      "Çuqurlik (gaça)",
+      "Tezlik (gaça)"
+    ],
+    "kmh": "{v} km/soat",
+    "note": "Vaqt töğon yuvila boşlagan paytdan to birinçi uylarni suv bosgunça hisoblangan. Suv bosgan har önta uyning töqqiztasida çuqurlik va tezlik jadvaldagidan oşmaydi.",
+    "distH": "Toşkent tumanlari",
+    "distCols": [
+      "Tuman",
+      "Suv bosadigan uylar",
+      "Vaqt, soat:daqiqa",
+      "Çuqurlik (gaça)"
+    ],
+    "distNote": "Foiz tumanning xaritadagi barça binolariga nisbatan hisoblangan. Suv 30 sm dan baland kötarilsa, uy suv bosgan deb hisoblanadi. Çiziqça qöyilgan tumanlarga suv yetib bormaydi.",
+    "courseH": "Voqealar rivoji",
+    "course": [
+      "Suv töğonni 1 soat 41 daqiqa davomida yuvadi. Oqim 86-daqiqada eng kuçli böladi: soniyasiga 330 ming kub metrga yaqin. Tört soatdan keyin omborda suvning taxminan 2 foizi qoladi.",
+      "Ğazalkentgaça bölgan tor vodiyda çuqurlik 40 metrga yetadi va undan ham oşadi. Çirçiqdan pastda oqim tekislikka çiqadi, yoyiladi va sekinlaşadi. Suv taxminan ön uç soatdan keyin eng keng yoyiladi: şu paytda 1120 km² ga yaqin yer suv ostida böladi. Sirdaryo yaqinidagi Çinozga suv {chinaz}da yetib boradi.",
+      "Keyin suv Sirdaryo böylab quyiga oqadi va hisob boşidan taxminan ön yetti soat ötib Çordara suv omboriga yetib boradi. Sutka oxirida ombordagi suv sathi taxminan yarim metrga kötarilgan, 820 km² ga yaqin yer esa hali suv ostida böladi. Hisobga köra, suv Çordara töğonidan oşib ötmaydi."
+    ],
+    "faqH": "Savollar",
+    "faq": [
+      [
+        "Toşkentni suv bosadimi?",
+        "Qisman. Eng köp Çirçiq daryosiga yaqin tumanlar zarar köradi: Bektemir, Yaşnobod, Mirobod, Yangi Toşkent, Sergeli va Yangihayot. Qöyliqda çuqurlik 7,7 m ga yetadi. Mirzo Uluğbek va Yakkasaroy tumanlarini qisman suv bosadi, uylarning taxminan 10 foizi. Yunusobod, Olmazor, Şayxontohur, Uçtepa va Çilonzor tumanlariga suv yetib bormaydi. Markaz deyarli zarar körmaydi: {center}dan keyin kanallar böyida sayoz suv paydo böladi va binolarning taxminan 4 foiziga yetadi."
+      ],
+      [
+        "Uyimni suv bosadimi, qanday bilaman?",
+        "3D xaritani oçing va qidiruvga köçangiz nomini yozing: özbekça, rusça yoki inglizça. Oq köçalar quruq qoladi, sariqlarini suv bosadi, qizillari allaqaçon suv ostida. Uyingiz ustiga bosing: xarita köça va tumanni, suv qança vaqtda kelişini va eng katta çuqurlikni körsatadi."
+      ],
+      [
+        "Suv Çorvoqdan Toşkentga qança vaqtda yetib boradi?",
+        "Qöyliqqa {kuylyuk}da, Bektemirga {bektemir}da, Sergeliga {sergeli}da."
+      ],
+      [
+        "Bu rasmiy prognozmi?",
+        "Yöq. Model oçiq ma’lumotlar asosida tuzilgan, davlat idoralariga aloqasi yöq. U töğon öpirilişi ehtimolini baholamaydi."
+      ],
+      [
+        "Hisob qançalik aniq?",
+        "Vaqt önlab daqiqaga, çuqurlik bir neça metrga farq qilişi mumkin. Eng yuqori suv sarfi bu yerda <a href=\"https://charvak-simulation.github.io/\">e’lon qilingan boşqa modeldagidan</a> taxminan 1,8 baravar köp. Suvning Toşkentga yetib boriş vaqti ikkalasida deyarli bir xil, Çinoz böyiça esa farq bor: bu yerda taxminan 10 soat, u yerda taxminan 18 soat."
+      ]
+    ],
+    "code": "Dastur kodi va ma’lumotlar"
+  }
+}

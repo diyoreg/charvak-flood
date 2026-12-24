@@ -1,4 +1,5 @@
 import earcut from 'earcut';
+import { key, soft } from './fold.js';
 
 let W = null;            // описание сетки воды
 let cells = null;        // индексы мокрых ячеек в сетке
@@ -158,6 +159,8 @@ const api = {
     const parts = [...G.values()].map((o) => ({ ...o, a: Float32Array.from(o.a) }));
     return [{ p, off, box, parts, name: Uint16Array.from(nm), cls: Uint8Array.from(cl), areas: head.areas, dist: head.dist, names: new TextDecoder().decode(t).split('\n') }, [p.buffer, off.buffer, box.buffer, ...parts.map((o) => o.a.buffer)]];
   },
+  // названия на трёх языках для поиска
+  async names({ urls }) { const L = await Promise.all(urls.map(async (u) => new TextDecoder().decode(await get(u)).split('\n'))), k = L[0].map((_, i) => key(L.map((a) => a[i]))); return [[k, k.map(soft)], []]; },
   async bld({ url }) { const r = buildings(await get(url)); return [r, [r.pos.buffer, r.att.buffer, r.col.buffer, r.idx.buffer]]; },
 };
 onmessage = async ({ data: { id, fn, arg } }) => {

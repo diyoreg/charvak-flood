@@ -3,6 +3,7 @@
 @font-face{font-family:Golos;font-weight:700;src:url(fonts/golos-cyrillic-700.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
 @font-face{font-family:Golos;font-weight:700;src:url(fonts/golos-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193,U+2212;font-display:swap}
 @font-face{font-family:Golos;font-weight:400 700;src:url(fonts/golos-uzbek.woff2) format("woff2");unicode-range:U+0492-0493,U+049A-049B,U+04B2-04B3;font-display:swap}
+@font-face{font-family:Golos;font-weight:400 700;src:url(fonts/golos-turkic.woff2) format("woff2");unicode-range:U+011E-011F,U+015E-015F;font-display:swap}
 :root{--dim:#9b9b9b;--y:#ffdb4d;color-scheme:dark}*{box-sizing:border-box}
 body{margin:0;background:#0f0f0f;color:#e4e4e4;font:400 17px/1.55 Golos,system-ui,sans-serif}
 nav,main,footer{max-width:720px;margin:0 auto;padding:0 20px}nav{display:flex;flex-wrap:wrap;gap:4px 18px;padding-top:20px;font-size:15px}
