@@ -1,0 +1,145 @@
+[
+ {
+  "name": [
+   "Янгихаётский район",
+   "Yangihayot District",
+   "Yangihayot tumani"
+  ],
+  "pct": 77.3,
+  "arr": 15146,
+  "depth": 4.6,
+  "houses": 20457
+ },
+ {
+  "name": [
+   "Чиланзарский район",
+   "Chilanzar District",
+   "Chilonzor tumani"
+  ],
+  "pct": 0.0,
+  "arr": null,
+  "depth": null,
+  "houses": 21421
+ },
+ {
+  "name": [
+   "Шайхантахурский район",
+   "Shaykhantakhur District",
+   "Shayxontohur tumani"
+  ],
+  "pct": 0.0,
+  "arr": null,
+  "depth": null,
+  "houses": 31607
+ },
+ {
+  "name": [
+   "Сергелийский район",
+   "Sergeli District",
+   "Sergeli tumani"
+  ],
+  "pct": 83.6,
+  "arr": 15092,
+  "depth": 2.3,
+  "houses": 36765
+ },
+ {
+  "name": [
+   "Яккасарайский район",
+   "Yakkasaray District",
+   "Yakkasaroy tumani"
+  ],
+  "pct": 8.5,
+  "arr": 21752,
+  "depth": 2.2,
+  "houses": 13557
+ },
+ {
+  "name": [
+   "Алмазарский район",
+   "Almazar District",
+   "Olmazor tumani"
+  ],
+  "pct": 0.0,
+  "arr": null,
+  "depth": null,
+  "houses": 33025
+ },
+ {
+  "name": [
+   "Учтепинский район",
+   "Uchtepa District",
+   "Uchtepa tumani"
+  ],
+  "pct": 0.0,
+  "arr": null,
+  "depth": null,
+  "houses": 32121
+ },
+ {
+  "name": [
+   "Янгиташкентский район",
+   "Yangi Tashkent District",
+   "Yangi Toshkent tumani"
+  ],
+  "pct": 87.5,
+  "arr": 10800,
+  "depth": 6.1,
+  "houses": 44063
+ },
+ {
+  "name": [
+   "Яшнабадский район",
+   "Yashnabad District",
+   "Yashnobod tumani"
+  ],
+  "pct": 93.2,
+  "arr": 10602,
+  "depth": 5.0,
+  "houses": 50486
+ },
+ {
+  "name": [
+   "Мирзо-Улугбекский район",
+   "Mirzo Ulugbek District",
+   "Mirzo Ulug‘bek tumani"
+  ],
+  "pct": 11.7,
+  "arr": 13396,
+  "depth": 2.4,
+  "houses": 28054
+ },
+ {
+  "name": [
+   "Юнусабадский район",
+   "Yunusabad District",
+   "Yunusobod tumani"
+  ],
+  "pct": 0.0,
+  "arr": null,
+  "depth": null,
+  "houses": 36950
+ },
+ {
+  "name": [
+   "Мирабадский район",
+   "Mirabad District",
+   "Mirobod tumani"
+  ],
+  "pct": 88.5,
+  "arr": 14183,
+  "depth": 2.3,
+  "houses": 18260
+ },
+ {
+  "name": [
+   "Бектемирский район",
+   "Bektemir District",
+   "Bektemir tumani"
+  ],
+  "pct": 100.0,
+  "arr": 12356,
+  "depth": 7.9,
+  "houses": 21067
+ }
+]

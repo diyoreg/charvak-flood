@@ -141,6 +141,23 @@ const api = {
     return [{ h, tex: t }, [h.buffer, t.buffer]];
   },
   async warm({ c }) { await chunk(c); return [true, []]; },
+  // Улицы Ташкента: заголовок JSON, дальше координаты по байтам (разности, zigzag). Куски 5 км × (главные, средние, мелкие улицы)
+  async city({ url, names }) {
+    const [b, t] = await Promise.all([get(url), get(names)]), H = b[0] | (b[1] << 8) | (b[2] << 16), head = JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + H))), n = head.n, p = new Float32Array(n * 3), [nm, cl, cnt] = head.lines, L = nm.length, all = [...cnt, ...head.dist.flatMap((d) => d.ring)], off = new Uint32Array(all.length + 1), box = new Float32Array(L * 4), G = new Map();
+    for (let i = 0; i < all.length; i++) off[i + 1] = off[i] + all[i];
+    for (let c = 0; c < 3; c++) for (let i = 0, k = 0, o = 4 + H + c * 3 * n; i < all.length; i++) for (let e = off[i + 1], v = 0; k < e; k++) { const z = b[o + k] | (b[o + n + k] << 8) | (b[o + 2 * n + k] << 16); v += z & 1 ? -((z + 1) >> 1) : z >> 1; p[k * 3 + [0, 2, 1][c]] = c === 2 ? v / 5 : v; }
+    for (let i = 0; i < L; i++) {
+      const B = [1e9, 1e9, -1e9, -1e9], g = cl[i] < 3 || cl[i] === 9 ? 0 : cl[i] - 2;
+      for (let k = off[i], s = 0; k < off[i + 1]; k++) {
+        const x = p[k * 3], z = p[k * 3 + 2]; B[0] = Math.min(B[0], x); B[1] = Math.min(B[1], z); B[2] = Math.max(B[2], x); B[3] = Math.max(B[3], z); if (k + 1 === off[i + 1]) break;
+        const x1 = p[k * 3 + 3], z1 = p[k * 3 + 5], key = `${Math.floor((x + x1) / 10240)},${Math.floor((z + z1) / 10240)},${g}`; let o = G.get(key); if (!o) G.set(key, o = { g, a: [], lo: [1e9, 1e9, 1e9], hi: [-1e9, -1e9, -1e9] });
+        for (const j of [k, k + 1]) for (let c = 0; c < 3; c++) { const v = p[j * 3 + c]; if (v < o.lo[c]) o.lo[c] = v; if (v > o.hi[c]) o.hi[c] = v; }
+        o.a.push(x, p[k * 3 + 1], z, cl[i], x1, p[k * 3 + 4], z1, s); s += Math.hypot(x1 - x, z1 - z);
+      } box.set(B, i * 4);
+    }
+    const parts = [...G.values()].map((o) => ({ ...o, a: Float32Array.from(o.a) }));
+    return [{ p, off, box, parts, name: Uint16Array.from(nm), cls: Uint8Array.from(cl), areas: head.areas, dist: head.dist, names: new TextDecoder().decode(t).split('\n') }, [p.buffer, off.buffer, box.buffer, ...parts.map((o) => o.a.buffer)]];
+  },
   async bld({ url }) { const r = buildings(await get(url)); return [r, [r.pos.buffer, r.att.buffer, r.col.buffer, r.idx.buffer]]; },
 };
 onmessage = async ({ data: { id, fn, arg } }) => {

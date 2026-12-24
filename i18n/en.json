@@ -6,10 +6,10 @@
   "html": {
     "lang": "Language", "canvas": "3D map of the Chirchik valley", "places": "Towns", "cover": "Charvak dam breach seen from above the Chirchik valley",
     "sub": "The first 24 hours, modelled", "about": "About the model", "q": "Breach outflow", "v": "In the reservoir", "a": "Flooded", "where": "Where the water goes", "in": "Arrives in",
-    "map": "Map controls", "zin": "Zoom in", "zout": "Zoom out", "north": "Face north", "tilt": "Top-down or tilted view", "homeLong": "Back to the dam", "home": "Back to the dam",
+    "map": "Map controls", "zin": "Zoom in", "zout": "Zoom out", "north": "Face north", "tilt": "Top-down or tilted view", "homeLong": "Back to the dam", "home": "Back to the dam", "streets": "Streets and districts of Tashkent", "kDry": "stays dry", "kWill": "will flood", "kWet": "under water",
     "time": "Time controls", "after": "Time since the breach", "list": "Open the list of towns", "hint": "Tap to see all the towns", "back": "Back 10 minutes", "fwd": "Forward 10 minutes", "speed": "Playback speed", "close": "Close",
     "gfx": "Graphics", "gfxLabel": "Graphics quality", "controls": "Controls",
-    "keys": [["Move the map", "left button"], ["Tilt and rotate", "right button or Ctrl"], ["Zoom in", "wheel, double click"], ["Pause", "space"], ["±10 minutes", "← →"], ["Hide panels", "H"]],
+    "keys": [["Move the map", "left button"], ["Tilt and rotate", "right button or Ctrl"], ["Zoom in", "wheel, double click"], ["Pause", "space"], ["±10 minutes", "← →"], ["Tashkent streets", "S"], ["Hide panels", "H"]],
     "more": "Arrival times and depths for every town", "other": "other projects"
   },
   "ui": {
@@ -20,7 +20,7 @@
     "intact": "The dam is intact", "press": "Press play to start", "canals": "water only along the canals", "entered": "water is in, up to {d} m, {v} km/h", "eroding": "The dam is eroding", "nextIn": "{n} in {t}",
     "wave": "Next: {n}", "waveIn": "water arrives in {t}", "lake": "Shardara", "end": "The water has reached Shardara", "endSub": "receding, {a} km² still under water", "loadFlow": "Loading the flood", "loadLand": "Loading terrain",
     "noGl": "This page needs a browser with WebGL 2", "fail": "Could not load the data. Please reload the page",
-    "depth": "{d} m deep", "current": "current about {v} km/h", "still": "almost still water", "came": "arrived after {t}", "waterIn": "Water in {t}", "gone": "The water has gone", "never": "Water never gets here", "alt": "elevation {h} m"
+    "depth": "{d} m deep", "current": "current about {v} km/h", "still": "almost still water", "came": "arrived after {t}", "waterIn": "Water in {t}", "gone": "The water has gone", "never": "Water never gets here", "alt": "elevation {h} m", "maxDepth": "up to {d} m deep at the peak", "dPart": "{p}% of buildings flood", "dDry": "stays dry"
   },
   "places": {
     "charvak": ["Charvak", "settlement by the dam"], "khodjikent": ["Khodjikent", "settlement"], "gazalkent": ["Gazalkent", "town"], "iskandar": ["Iskandar", "settlement"], "chirchik": ["Chirchik", "city"],
@@ -34,9 +34,9 @@
     "howH": "How it was calculated",
     "how": ["The flood is solved with the two-dimensional shallow water equations on a 30 m grid: 34 million cells and 161,000 time steps for one day. Water runs over real terrain and is slowed by buildings, fields and the riverbed.", "The reservoir starts at 890 m with 2 km³ of water. The breach grows for 1 hour 41 minutes to 208 m wide at the bottom (Froehlich 2008 regressions). Outflow peaks at about 330,000 m³/s. Other studies get less, around 180,000, so the depths here are closer to an upper estimate."],
     "limitsH": "What is simplified",
-    "limits": "The beds of the Charvak and Shardara reservoirs are reconstructed from their shorelines and published volumes, and the Syr Darya channel is approximate, because no open surveys exist. Bridges, other downstream dams, storm drains and debris are left out. Arrival times can be off by tens of minutes, depths by metres. Some building heights are estimated from footprint area, and in villages with no open building outlines the houses are placed using a land cover map.",
+    "limits": "The beds of the Charvak and Shardara reservoirs are reconstructed from their shorelines and published volumes, and the Syr Darya channel is approximate, because no open surveys exist. Bridges, other downstream dams, storm drains and debris are left out. Arrival times can be off by tens of minutes and depths by metres, so near the edge of the flood the model cannot tell neighbouring houses apart. Street names and district borders come from open maps and may contain mistakes. Some building heights are estimated from footprint area, and in villages with no open building outlines the houses are placed using a land cover map.",
     "dataH": "Data",
-    "data": "Terrain: Copernicus DEM GLO‑30 © DLR e.V. 2010–2014, © Airbus Defence and Space GmbH 2014–2018, provided by the EU and ESA. Imagery: Copernicus Sentinel‑2, 4 July 2025. Buildings and names: © OpenStreetMap contributors, Overture Maps Foundation (ODbL). Land cover: ESA WorldCover 2021 (CC BY 4.0). Land beyond the map: ETOPO 2022 relief (NOAA), Blue Marble colours (NASA)."
+    "data": "Terrain: Copernicus DEM GLO‑30 © DLR e.V. 2010–2014, © Airbus Defence and Space GmbH 2014–2018, provided by the EU and ESA. Imagery: Copernicus Sentinel‑2, 4 July 2025. Buildings, streets, districts and names: © OpenStreetMap contributors, Overture Maps Foundation (ODbL). Land cover: ESA WorldCover 2021 (CC BY 4.0). Land beyond the map: ETOPO 2022 relief (NOAA), Blue Marble colours (NASA)."
   },
   "model": {
     "title": "What if the Charvak dam failed? Arrival times and depths by town",
@@ -46,11 +46,13 @@
     "open": "Open the 3D map",
     "tableH": "When the water arrives", "cols": ["Place", "Arrives in, h:mm", "Depth up to", "Speed up to"], "kmh": "{v} km/h",
     "note": "Time runs from the start of the breach to the first flooded houses. Nine out of ten flooded houses see no more than the depth and speed shown.",
+    "distH": "Districts of Tashkent", "distCols": ["District", "Buildings flooded", "Arrives in, h:mm", "Depth up to"], "distNote": "The share is taken from all buildings mapped in the district. A building counts as flooded if the water there rises above 30 cm. A dash means the water does not get there.",
     "courseH": "How it unfolds",
     "course": ["The dam erodes for 1 hour 41 minutes. Outflow peaks in minute 86 at about 330,000 cubic metres per second. After four hours roughly 2% of the water is left in the reservoir.", "In the narrow valley above Gazalkent the water is 40 metres deep and more. Below Chirchik it reaches the plain, spreads out and slows down. The flood is widest after about thirteen hours, with about 1,120 km² under water at once. It gets to Chinaz, near the Syr Darya, in {chinaz}.", "From there the flood runs down the Syr Darya and reaches the Shardara Reservoir about seventeen hours after the breach begins. By the end of the day the reservoir has risen by about half a metre, and in the model the water does not go over its dam. About 820 km² is still flooded by then."],
     "faqH": "Questions",
     "faq": [
-      ["Would Tashkent be flooded?", "Partly. The water covers the districts along the Chirchik river: Kuylyuk, Bektemir and Sergeli. In Kuylyuk it gets up to 7.7 m deep. The centre is hardly touched: after {center} shallow water appears along the canals and reaches about 4% of the buildings."],
+      ["Would Tashkent be flooded?", "Partly. The districts near the Chirchik river are hit hardest: Bektemir, Yashnabad, Mirabad, Yangi Tashkent, Sergeli and Yangihayot. In Kuylyuk the water gets up to 7.7 m deep. Mirzo Ulugbek and Yakkasaray are flooded in part, about one building in ten. The water does not reach the Yunusabad, Almazar, Shaykhantakhur, Uchtepa and Chilanzar districts. The centre is hardly touched: after {center} shallow water appears along the canals and reaches about 4% of the buildings."],
+      ["Would my home be flooded?", "Open the 3D map and press the “Streets and districts of Tashkent” button at the bottom right. White streets stay dry, yellow ones will flood, red ones are already under water. Click your home to see the street, the district, when the water arrives and how deep it gets."],
       ["How long would the water take to get from Charvak to Tashkent?", "{kuylyuk} to Kuylyuk, {bektemir} to Bektemir and {sergeli} to Sergeli."],
       ["Is this an official forecast?", "No. The model is built from open data and has no connection to any government agency. It does not estimate how likely a failure is."],
       ["How accurate is it?", "Arrival times can be off by tens of minutes and depths by metres. Peak outflow here is about 1.8 times higher than in <a href=\"https://charvak-simulation.github.io/\">another published model</a>. The two agree closely on Tashkent but not on Chinaz: about 10 hours here, about 18 there."]

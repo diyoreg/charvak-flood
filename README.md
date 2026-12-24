@@ -29,6 +29,7 @@ The repository already contains the processed data (about 95 MB), so nothing els
 
 - **Flood.** A 2D shallow water solver written for this project (`pipeline/swe.swift`, Metal compute): finite volumes, HLLC fluxes, 30 m grid, 34 million cells, 161,000 steps for one day. The run takes about four minutes on an M1 Pro. The grid follows the whole flood, down to the Shardara Reservoir on the Syr Darya.
 - **Picture.** Three.js and WebGL 2. Ground and water are one surface: the shader compares the water level with the terrain in every pixel, so the shoreline is sharp at any zoom. Terrain is a quadtree of tiles, and heavy work happens in workers. While a tile is loading, the best one already on hand stays on screen, so there are never holes. Beyond the detailed area the land goes on to the horizon as coarse relief with smooth colours.
+- **Tashkent streets.** 4,100 streets, 600 quarters and 13 districts with names in four languages. White streets stay dry, yellow ones flood, red ones are under water now. Click any spot to get its street, district, arrival time and peak depth. One button hides the layer.
 - **Weak devices.** Three quality levels are chosen automatically, and resolution drops if frames get slow. A first visit downloads 4 to 7 MB.
 - **Languages.** Texts are in `i18n/`. Uzbek Cyrillic is generated from the Latin version by `scripts/uz-cyrl.mjs`.
 

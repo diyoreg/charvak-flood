@@ -53,7 +53,10 @@ addEventListener('error', (e) => {
   <button id="compass" aria-label="{{north}}"><svg viewBox="0 0 24 24"><path fill="#ff4433" d="M12 2.500 15.800 12H8.200z"/><path fill="#c9c9c9" d="M12 21.500 8.200 12h7.600z"/></svg></button>
   <button id="tilt" aria-label="{{tilt}}">2D</button>
   <button id="home" aria-label="{{homeLong}}" title="{{home}}"><svg viewBox="0 0 24 24"><path d="M4 18V8.500l3-2.500h2.500L20 18H4Zm2-2h9.500L8.600 8h-.9L6 9.400V16Z"/></svg></button>
+  <button id="streets" aria-pressed="false" aria-label="{{streets}}" title="{{streets}}"><svg viewBox="0 0 24 24"><path d="M4 4h6v6.300l-6 1.800zM12.200 4H20v3.300l-7.800 2.300zM4 14.300l6-1.800V20H4zM12.200 11.900 20 9.600V20h-7.800z"/></svg></button>
 </nav>
+
+<p id="key" class="card" hidden><span>{{kDry}}</span><span class="will">{{kWill}}</span><span class="wet">{{kWet}}</span></p>
 
 <section id="player" class="card" aria-label="{{time}}">
   <div id="bar" role="slider" tabindex="0" aria-label="{{after}}" aria-valuemin="0" aria-valuemax="86400"><canvas id="hydro"></canvas><div class="rail"><i id="fill"></i></div><div id="marks"></div><b id="knob"></b><div id="tip"></div></div>

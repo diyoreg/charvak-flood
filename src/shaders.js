@@ -155,3 +155,23 @@ void main(){ vec3 N=normalize(cross(dFdx(vW),dFdy(vW))); if(dot(N,uCam-vW)<0.) N
   float win=1.-.42*step(.42,fract(vA.x/3.1))*step(.35,fract((vW.x*N.z-vW.z*N.x)/3.4))*step(1.2,vA.x)*exp(-distance(vW,uCam)/900.);
   vec3 a=mix(plaster*.84*win*(.62+.38*smoothstep(0.,4.,vA.x)),mix(im*1.12,tin,.38),roof); a=mix(a,vec3(.17,.13,.09),vA.w*.85);
   float nl=max(dot(N,uSun),0.); vec3 c=a*(vec3(1.10,1.04,.94)*nl*1.05+vec3(.26,.30,.36)*(.6+.4*N.y)); o=vec4(finish(haze(c,vW)),1.); }`;
+// Улицы: отрезок раздвигается до нужной толщины уже на экране. Линия лежит на воде или на земле, цвет показывает, что будет с этим местом
+export const ROAD_VS = /* glsl */`
+${COMMON}${WATER}
+uniform mat4 viewMatrix,projectionMatrix; uniform vec2 uCurv,uRes; uniform float uW[10]; in vec2 position; in vec4 aA,aB; out vec3 vP; out float vS,vL; flat out int vK;
+vec4 at(vec3 q){ float wl,age; vec4 fl; float d=waterDepth(q.xz,sc(q.xz),q.y,vec2(1e6),wl,age,fl); vec3 w=vec3(q.x,q.y+max(d,0.)+1.,q.z),v=uCam-w; float l=length(v),r=length(v.xz); w+=v/l*(l*.012+1.5); w.y-=r*r*uCurv.x; return projectionMatrix*viewMatrix*vec4(w,1.); }
+void main(){
+  int k=int(aA.w+.5); vec4 a=at(aA.xyz),b=at(aB.xyz); float n=1.,ta=0.,tb=1.; gl_Position=vec4(2.,2.,2.,1.); if(a.w<n&&b.w<n) return;
+  if(a.w<n){ ta=(n-a.w)/(b.w-a.w); a=mix(a,b,ta); } else if(b.w<n){ tb=(n-a.w)/(b.w-a.w); b=mix(a,b,tb); }
+  vec2 d=(b.xy/b.w-a.xy/a.w)*uRes; float L=length(d); d=L>1e-4?d/L:vec2(1.,0.); float hw=uW[k]+2.; vec4 c=position.x<.5?a:b; float t=position.x<.5?ta:tb;
+  c.xy+=vec2(-d.y,d.x)*position.y*hw*2./uRes*c.w; gl_Position=c; vS=position.y*hw; vP=mix(aA.xyz,aB.xyz,t); vL=aB.w+t*distance(aA.xz,aB.xz); vK=k;
+}`;
+export const ROAD_FS = /* glsl */`
+${COMMON}${WATER}
+uniform float uW[10],uA[10],uDash,uPx; in vec3 vP; in float vS,vL; flat in int vK; out vec4 o;
+void main(){
+  float a=uA[vK],hw=uW[vK],x=abs(vS); if(a<.01) discard; float core=1.-smoothstep(hw-.6,hw+.5,x),rim=1.-smoothstep(hw,hw+1.7,x); vec3 c=vec3(.97);
+  if(vK==9){ c=vec3(.62,.86,1.); a*=smoothstep(.0,.06,fract(vL/uDash))*(1.-smoothstep(.56,.62,fract(vL/uDash))); }
+  else { vec2 u=wuv(sc(vP.xz)); if(u.y>0.){ float ar=texelFetch(uArr,ivec2(u*vec2(textureSize(uArr,0))),0).r; if(ar<29000.) c=uT>=ar&&level(u)-vP.y>.05?vec3(1.,.33,.24):vec3(1.,.82,.22); } }
+  a*=1.-smoothstep(1.,1.5,distance(vP,uCam)/uPx); o=vec4(mix(vec3(.04),c,core),max(core*.95,rim*.5)*a);
+}`;

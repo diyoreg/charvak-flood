@@ -51,5 +51,7 @@ export class Water {
     const k = (j * m.ns + i), v = (d) => half(d[k * 2]) + half(d[k * 2 + 1]), A = v(this.A.image.data), B = v(this.B.image.data), mx = this.u.uMix.value, wl = A + (B - A) * mx, ai = Math.min(m.ans - 1, Math.floor(at[0] / m.acell)), aj = Math.min(m.anc - 1, Math.floor(at[1] / m.acell)), arr = this.arr[aj * m.ans + ai];
     const init = this.flow[k * 4 + 3] > 90, on = init || this.shown / 6 >= arr, d = on ? Math.max(0, wl - g) : 0, V = (this.flow[k * 4 + 2] / 255) * 4 * d ** 0.667 * (init && this.lakeSide(x, z) ? this.u.uLakeFlow.value : 1); return { depth: d, speed: V, arrival: arr >= 30000 ? null : arr * 6, init, level: wl };
   }
+  // наибольшая глубина за весь расчёт
+  peak(x, z, g) { const m = this.m, a = this.u.uAxis.value, dx = x - a.z, dn = a.w - z, at = this.cell(dx * a.x + dn * a.y, -dx * a.y + dn * a.x), P = this.u.uPeak.value.image.data; if (!at) return 0; const k = (Math.floor(at[1] / m.cell) * m.ns + Math.floor(at[0] / m.cell)) * 4; return Math.max(0, half(P[k]) + half(P[k + 1]) - g); }
   lakeSide(x, z) { const u = this.u; return (x - u.uDamA.value.x) * u.uDamN.value.x + (z - u.uDamA.value.y) * u.uDamN.value.y < 0; }
 }

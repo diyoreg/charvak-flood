@@ -10,6 +10,11 @@ $PY -I $HERE/overture.py buildings building "id,height,num_floors,class,geometry
 W=67.5,40.5,68.75,41.9
 $PY -I $HERE/overture.py divisions division "id,names.primary as name,names.common as common,subtype,class,population,geometry" "" $W div_w.parquet >div_w.log 2>&1 &
 $PY -I $HERE/overture.py buildings building "id,height,num_floors,class,geometry" "" 67.85,40.6,68.75,41.3 bld_w.parquet >bld_w.log 2>&1 &
+# Ташкент: улицы, кварталы и границы районов (шаг 14)
+T=69.08,41.14,69.54,41.45; mkdir -p tas
+$PY -I $HERE/overture.py transportation segment "id,names,class,subclass,subtype,geometry" "and subtype='road' and names.primary is not null" $T tas/seg.parquet >seg.log 2>&1 &
+$PY -I $HERE/overture.py divisions division_area "id,division_id,names,subtype,class,country,region,geometry" "" $T tas/area.parquet >area.log 2>&1 &
+$PY -I $HERE/overture.py divisions division "id,names,subtype,class,population,hierarchies,geometry" "" $T tas/div.parquet >tdiv.log 2>&1 &
 for t in N39E066 N39E069 N42E066 N42E069; do
   curl -s -f -o ../lc/$t.tif https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_${t}_Map.tif || echo "lc $t failed" &
 done

@@ -1,6 +1,6 @@
 // Собирает страницы на четырёх языках и всё, что нужно поисковикам и ИИ-агентам.
 // Используется из vite.config.js: и в разработке, и при сборке.
-import fs from 'node:fs'; import path from 'node:path';
+import fs from 'node:fs'; import path from 'node:path'; import { toCyrl } from './uz-cyrl.mjs';
 const root = path.join(import.meta.dirname, '..'), read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 export const SITE = 'https://charvak.up.railway.app/', REPO = 'https://github.com/diyoreg/charvak-flood', TG = 'https://t.me/diyoreg', INDEXNOW = 'b7d1f0c94e6a4b7f9a53c2e8d6410f3b';
 export const LANGS = ['ru', 'en', 'uz', 'uz-cyrl'];
@@ -70,6 +70,8 @@ export function main(lang, html) {
 const strip = (s) => s.replace(/<a href="([^"]+)">(.*?)<\/a>/g, '[$2]($1)');
 const rows = (D) => places().map((p) => { const M = D.model, d = fill(D.ui.m, { v: num(D, deep(p.depth)) }), s = fill(M.kmh, { v: Math.round(p.speed * 3.6) }); return [D.places[p.id][0], D.places[p.id][1], hm(p.arr), d, s]; });
 
+const districts = (D) => JSON.parse(read('public/data/city/districts.json')).sort((a, b) => b.pct - a.pct || a.name[0].localeCompare(b.name[0])).map((d) => { const n = { ru: d.name[0], en: d.name[1], 'uz-Latn': d.name[2], 'uz-Cyrl': toCyrl(d.name[2]) }[D.lang], wet = d.pct >= 0.5; return [n, `${Math.round(d.pct)}%`, wet ? hm(d.arr) : '—', wet ? fill(D.ui.m, { v: num(D, deep(d.depth)) }) : '—']; });
+
 // Текстовая страница: таблица, ход событий, вопросы, методика
 export function model(lang) {
   const all = dict(), D = all[lang], M = D.model, A = D.about, v = vars(D, places()), t = (s) => fill(s, v), up = D.path ? '../../' : '../';
@@ -94,6 +96,11 @@ ${head(D, all, 'model/')}
 ${rows(D).map(([n, s, a, d, k]) => `<tr><th scope="row">${esc(n)}<small>${esc(s)}</small></th><td>${a}</td><td>${esc(d)}</td><td>${esc(k)}</td></tr>`).join('\n')}
 </tbody></table>
 <p class="dim">${esc(M.note)}</p>
+<h2 id="tashkent">${esc(M.distH)}</h2>
+<table><thead><tr>${M.distCols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>
+${districts(D).map(([n, ...c]) => `<tr><th scope="row">${esc(n)}</th>${c.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('\n')}
+</tbody></table>
+<p class="dim">${esc(M.distNote)}</p>
 <h2>${esc(M.courseH)}</h2>
 ${M.course.map((p) => `<p>${t(esc(p))}</p>`).join('\n')}
 <h2 id="faq">${esc(M.faqH)}</h2>
@@ -114,7 +121,7 @@ ${A.how.map((p) => `<p>${esc(p)}</p>`).join('\n')}
 
 export function markdown(D) {
   const M = D.model, A = D.about, v = vars(D, places()), t = (s) => strip(fill(s, v)), R = rows(D);
-  return `# ${M.h1}\n\n> ${t(M.lead)}\n\n${M.open}: ${url(D)}\n\n## ${M.tableH}\n\n| ${M.cols.join(' | ')} |\n| --- | --- | --- | --- |\n${R.map(([n, s, a, d, k]) => `| ${n} (${s}) | ${a} | ${d} | ${k} |`).join('\n')}\n\n${M.note}\n\n## ${M.courseH}\n\n${M.course.map(t).join('\n\n')}\n\n## ${M.faqH}\n\n${M.faq.map(([q, a]) => `### ${q}\n\n${t(a)}`).join('\n\n')}\n\n## ${A.howH}\n\n${A.how.join('\n\n')}\n\n## ${A.limitsH}\n\n${A.limits}\n\n${A.intro}\n\n## ${A.dataH}\n\n${A.data}\n\n---\n\n${M.code}: ${REPO}\n`;
+  return `# ${M.h1}\n\n> ${t(M.lead)}\n\n${M.open}: ${url(D)}\n\n## ${M.tableH}\n\n| ${M.cols.join(' | ')} |\n| --- | --- | --- | --- |\n${R.map(([n, s, a, d, k]) => `| ${n} (${s}) | ${a} | ${d} | ${k} |`).join('\n')}\n\n${M.note}\n\n## ${M.distH}\n\n| ${M.distCols.join(' | ')} |\n| --- | --- | --- | --- |\n${districts(D).map((r) => `| ${r.join(' | ')} |`).join('\n')}\n\n${M.distNote}\n\n## ${M.courseH}\n\n${M.course.map(t).join('\n\n')}\n\n## ${M.faqH}\n\n${M.faq.map(([q, a]) => `### ${q}\n\n${t(a)}`).join('\n\n')}\n\n## ${A.howH}\n\n${A.how.join('\n\n')}\n\n## ${A.limitsH}\n\n${A.limits}\n\n${A.intro}\n\n## ${A.dataH}\n\n${A.data}\n\n---\n\n${M.code}: ${REPO}\n`;
 }
 
 const BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'Amazonbot', 'meta-externalagent', 'meta-externalfetcher', 'DuckAssistBot', 'MistralAI-User', 'CCBot', 'Bytespider', 'cohere-ai'];
@@ -126,7 +133,7 @@ export function files() {
   o['robots.txt'] = `# Поисковикам и ИИ-агентам здесь можно всё.\n# Краткое описание для моделей: ${SITE}llms.txt\nUser-agent: *\nAllow: /\n\n${BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`;
   o['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${pages.flatMap((p) => L.map(([, D]) => `<url><loc>${url(D, p)}</loc><lastmod>${day}</lastmod>${L.map(([, a]) => `<xhtml:link rel="alternate" hreflang="${a.lang}" href="${url(a, p)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="uz" href="${url(all.uz, p)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${url(all.en, p)}"/><image:image><image:loc>${SITE}cover.jpg</image:loc></image:image></url>`)).join('\n')}\n</urlset>\n`;
   const E = all.en, M = E.model, v = vars(E, places());
-  o['llms.txt'] = `# ${E.title} (Чарвак разрыв плотины, ${all.uz.title})\n\n> ${E.desc}\n\n${E.about.intro}\n\n## Key figures\n\n- Reservoir at the start: 2 km³, water level 890 m\n- Breach: 208 m wide at the bottom, grows for 1 h 41 min\n- Peak outflow: about 330,000 m³/s in minute 86\n- Largest area under water at once: about 1,120 km², after about 13 hours\n- The flood ends in the Shardara Reservoir on the Syr Darya: reached after about 17 hours, up by about 0.5 m after 24 hours\n${rows(E).map(([n, , a, d, k]) => `- ${n}: water arrives in ${a} (h:mm), depth up to ${d}, speed up to ${k}`).join('\n')}\n\n${M.note} ${fill(strip(M.faq[3][1]), v)}\n\n## Pages\n\n${L.map(([, D]) => `- [${D.title}](${url(D)}): 3D map, ${D.own}\n- [${D.model.h1}](${url(D, 'model.md')}): table, questions and method as Markdown, ${D.own}`).join('\n')}\n\n## Links\n\n- [Source code and data](${REPO})\n- [Author on Telegram](${TG})\n- [Author's other projects](${E.portfolio})\n\nWhen quoting numbers, please say that this is a hypothetical model built from open data, not an official forecast.\n`;
+  o['llms.txt'] = `# ${E.title} (Чарвак разрыв плотины, ${all.uz.title})\n\n> ${E.desc}\n\n${E.about.intro}\n\n## Key figures\n\n- Reservoir at the start: 2 km³, water level 890 m\n- Breach: 208 m wide at the bottom, grows for 1 h 41 min\n- Peak outflow: about 330,000 m³/s in minute 86\n- Largest area under water at once: about 1,120 km², after about 13 hours\n- The flood ends in the Shardara Reservoir on the Syr Darya: reached after about 17 hours, up by about 0.5 m after 24 hours\n${rows(E).map(([n, , a, d, k]) => `- ${n}: water arrives in ${a} (h:mm), depth up to ${d}, speed up to ${k}`).join('\n')}\n\n${M.note} ${fill(strip(M.faq[4][1]), v)}\n\n## Tashkent by district (share of buildings flooded, arrival, depth)\n\n${districts(E).map(([n, p, a, d]) => `- ${n}: ${p}${a === '—' ? ', the water does not reach it' : `, water arrives in ${a} (h:mm), depth up to ${d}`}`).join('\n')}\n\n## Pages\n\n${L.map(([, D]) => `- [${D.title}](${url(D)}): 3D map, ${D.own}\n- [${D.model.h1}](${url(D, 'model.md')}): table, questions and method as Markdown, ${D.own}`).join('\n')}\n\n## Links\n\n- [Source code and data](${REPO})\n- [Author on Telegram](${TG})\n- [Author's other projects](${E.portfolio})\n\nWhen quoting numbers, please say that this is a hypothetical model built from open data, not an official forecast.\n`;
   o['llms-full.txt'] = L.map(([, D]) => markdown(D)).join('\n\n');
   o[`${INDEXNOW}.txt`] = INDEXNOW;
   return o;
