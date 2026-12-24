@@ -11,7 +11,7 @@ export class Trees {
     this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { ...U, uFar: { value: q.trees } }, vertexShader: /* glsl */`${COMMON}${WATER}
 uniform mat4 viewMatrix,projectionMatrix; uniform float uFar; uniform vec2 uCurv; in vec3 position; in vec4 aP; in vec4 aC; out vec3 vN,vC,vW;
 void main(){ float d=distance(aP.xz,uCam.xz); float k=1.-smoothstep(uFar*.7,uFar,d); float wl,age; vec4 fl; vec2 su=damSU(aP.xz),q=sc(aP.xz); float w=waterDepth(aP.xz,q,aP.y,su,wl,age,fl);
- vec4 pk=texture(uPeak,(q-uGridW.xy)*uGridW.zw); float over=pk.x+pk.y-aP.y; if(age>0.&&(w>2.6||(over>2.6&&uT>pk.z))) k*=1.-smoothstep(0.,20.,age); if(su.x>-30.&&su.x<uDamL+30.&&abs(su.y)<320.) k=0.;
+ vec4 pk=texture(uPeak,wuv(q)); float over=pk.x+pk.y-aP.y; if(age>0.&&(w>2.6||(over>2.6&&uT>pk.z))) k*=1.-smoothstep(0.,20.,age); if(su.x>-30.&&su.x<uDamL+30.&&abs(su.y)<320.) k=0.;
  float s=aP.w*k; vec3 p=position*vec3(s,s*(.95+aC.a*.5),s); vec3 W=aP.xyz+p; vW=W; vN=normalize(position-vec3(0.,.85,0.)); vC=min(aC.rgb*1.06+vec3(.03,.035,.012),1.)*(.70+.45*position.y/2.); W.y-=d*d*uCurv.x+(1.-k)*3.; gl_Position=projectionMatrix*viewMatrix*vec4(W,1.); }`,
       fragmentShader: /* glsl */`${COMMON} in vec3 vN,vC,vW; out vec4 o; void main(){ vec3 c=vC*vC; float l=max(dot(normalize(vN),uSun),0.); o=vec4(finish(haze(c*(vec3(1.12,1.05,.92)*l*1.25+vec3(.22,.27,.30)),vW)),1.); }` });
   }
@@ -29,7 +29,7 @@ void main(){ float d=distance(aP.xz,uCam.xz); float k=1.-smoothstep(uFar*.7,uFar
     this.tick++; const R = this.q.trees, on = R > 0 && cam.y - this.t.heightAt(cam.x, cam.z) < R; for (const o of this.m.values()) if (o.mesh) o.mesh.visible = false; if (!on) return;
     const cx = Math.floor((cam.x + HALF) / CH), cz = Math.floor((cam.z + HALF) / CH), r = Math.ceil(R / CH), L = [];
     for (let z = cz - r; z <= cz + r; z++) for (let x = cx - r; x <= cx + r; x++) { const ox = -HALF + x * CH, oz = -HALF + z * CH, d = Math.hypot(Math.max(ox - cam.x, 0, cam.x - ox - CH), Math.max(oz - cam.z, 0, cam.z - oz - CH)); if (d < R) L.push([d, x, z]); } L.sort((a, b) => a[0] - b[0]); let b = 0;
-    for (const [, x, z] of L) { const k = z * 256 + x; let o = this.m.get(k); if (!o && b < 2) { o = this.build(k, x, z); if (o) { b++; this.m.set(k, o); } } if (o?.mesh) { o.mesh.visible = fr.intersectsBox(o.box); o.used = this.tick; } }
+    for (const [, x, z] of L) { const k = z * 512 + x; let o = this.m.get(k); if (!o && b < 2) { o = this.build(k, x, z); if (o) { b++; this.m.set(k, o); } } if (o?.mesh) { o.mesh.visible = fr.intersectsBox(o.box); o.used = this.tick; } }
     if (this.tick % 120 === 0 && this.m.size > 420) for (const [k, o] of this.m) if (!(o.used > this.tick - 200)) { if (o.mesh) { this.scene.remove(o.mesh); o.mesh.geometry.dispose(); } this.m.delete(k); }
   }
 }

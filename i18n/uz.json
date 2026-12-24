@@ -18,36 +18,36 @@
     "gfx": ["Avto", "Yengil", "O‘rtacha", "Yuqori"],
     "depthTo": "{d} m gacha, {s}", "dry": "deyarli suv bosmaydi", "arriveIn": "Suv {t}da yetib boradi", "follow": "To‘lqinni kuzatish", "following": "Kuzatilmoqda", "play": "Boshlash", "pause": "Pauza",
     "intact": "To‘g‘on butun", "press": "«Boshlash» tugmasini bosing", "canals": "suv faqat kanallar bo‘yida", "entered": "suv kirdi, {d} m gacha, {v} km/soat", "eroding": "To‘g‘onni suv yuvyapti", "nextIn": "{n}: {t}dan keyin",
-    "wave": "Keyingi joy: {n}", "waveIn": "suv {t}dan keyin yetadi", "end": "Suv Sirdaryoga quyilyapti", "endSub": "pasayyapti, {a} km² hali suv ostida", "loadFlow": "Oqim yuklanmoqda", "loadLand": "Relyef yuklanmoqda",
+    "wave": "Keyingi joy: {n}", "waveIn": "suv {t}dan keyin yetadi", "lake": "Chordara", "end": "Suv Chordaraga yetib bordi", "endSub": "pasayyapti, {a} km² hali suv ostida", "loadFlow": "Oqim yuklanmoqda", "loadLand": "Relyef yuklanmoqda",
     "noGl": "WebGL 2 ishlaydigan brauzer kerak", "fail": "Ma’lumotlar yuklanmadi. Sahifani yangilang",
-    "depth": "Chuqurligi {d} m", "current": "oqim tezligi taxminan {v} km/soat", "still": "suv deyarli oqmayapti", "came": "{t}da yetib kelgan", "waterIn": "Suv {t}dan keyin keladi", "gone": "Suv ketib bo‘lgan", "never": "Bu yerga suv yetib kelmaydi", "beyond": "Hisob Sirdaryogacha qilingan", "alt": "balandligi {h} m"
+    "depth": "Chuqurligi {d} m", "current": "oqim tezligi taxminan {v} km/soat", "still": "suv deyarli oqmayapti", "came": "{t}da yetib kelgan", "waterIn": "Suv {t}dan keyin keladi", "gone": "Suv ketib bo‘lgan", "never": "Bu yerga suv yetib kelmaydi", "alt": "balandligi {h} m"
   },
   "places": {
     "charvak": ["Chorvoq", "to‘g‘on yonidagi shaharcha"], "khodjikent": ["Xo‘jakent", "shaharcha"], "gazalkent": ["G‘azalkent", "shahar"], "iskandar": ["Iskandar", "shaharcha"], "chirchik": ["Chirchiq", "shahar"],
     "yangibazar": ["Yangibozor", "shaharcha"], "kibray": ["Qibray", "shaharcha"], "dustlik": ["Do‘stlik", "shaharcha"], "kuylyuk": ["Qo‘yliq", "Toshkent"], "bektemir": ["Bektemir", "Toshkent"], "sergeli": ["Sergeli", "Toshkent"],
-    "center": ["Toshkent markazi", "shahar aholisi 3 mln dan ortiq"], "zangiata": ["Zangiota", "shaharcha"], "chinaz": ["Chinoz", "shahar"]
+    "center": ["Toshkent markazi", "shahar aholisi 3 mln dan ortiq"], "zangiata": ["Zangiota", "shaharcha"], "chinaz": ["Chinoz", "shahar"], "sirdaryo": ["Sirdaryo", "shahar", "Sirdaryo shahri"]
   },
-  "labels": { "tashkent": "Toshkent", "reservoir": "Chorvoq suv ombori", "brichmulla": "Burchmulla", "chimgan": "Chimyon", "parkent": "Parkent", "yangiyul": "Yangiyo‘l" },
+  "labels": { "tashkent": "Toshkent", "reservoir": "Chorvoq suv ombori", "brichmulla": "Burchmulla", "chimgan": "Chimyon", "parkent": "Parkent", "yangiyul": "Yangiyo‘l", "chardara": "Chordara suv ombori" },
   "about": {
     "h": "Model haqida",
     "intro": "Bu faraziy ssenariy: prognoz ham, rasmiy xavf xaritasi ham emas. To‘g‘on mustahkamlik zaxirasi bilan loyihalangan, model unga xavf borligini bildirmaydi. U faqat «o‘pirilsa, nima bo‘lardi?» degan savolga javob beradi.",
     "howH": "Qanday hisoblangan",
-    "how": ["Oqim sayoz suvning ikki o‘lchamli tenglamalari bo‘yicha hisoblangan. Hisob to‘ri katagining tomoni 30 m, jami 7,9 mln katak, bir sutka 160 ming vaqt qadamiga bo‘lingan. Suv haqiqiy relyef bo‘ylab oqadi, uni binolar, dalalar va daryo o‘zani sekinlashtiradi.", "Hisob boshida ombordagi suv sathi 890 m, hajmi 2 km³. O‘pirilgan joy 1 soat 41 daqiqa davomida kengayadi, tubining eni 208 m ga yetadi (Froehlich formulalari, 2008). Eng yuqori suv sarfi taxminan 330 ming m³/s. Boshqa hisob-kitoblarda u kamroq, 180 ming atrofida, shuning uchun bu yerdagi chuqurliklar yuqori chegaraga yaqinroq."],
+    "how": ["Oqim sayoz suvning ikki o‘lchamli tenglamalari bo‘yicha hisoblangan. Hisob to‘ri katagining tomoni 30 m, jami 34 mln katak, bir sutka 161 ming vaqt qadamiga bo‘lingan. Suv haqiqiy relyef bo‘ylab oqadi, uni binolar, dalalar va daryo o‘zani sekinlashtiradi.", "Hisob boshida ombordagi suv sathi 890 m, hajmi 2 km³. O‘pirilgan joy 1 soat 41 daqiqa davomida kengayadi, tubining eni 208 m ga yetadi (Froehlich formulalari, 2008). Eng yuqori suv sarfi taxminan 330 ming m³/s. Boshqa hisob-kitoblarda u kamroq, 180 ming atrofida, shuning uchun bu yerdagi chuqurliklar yuqori chegaraga yaqinroq."],
     "limitsH": "Nimalar soddalashtirilgan",
-    "limits": "Suv ombori tubining ochiq o‘lchovlari yo‘q, shuning uchun u qirg‘oq chizig‘i va pasportdagi hajm bo‘yicha tiklangan. Ko‘priklar, quyi oqimdagi to‘g‘onlar, yomg‘ir kanalizatsiyasi va suv oqizib keladigan qoldiqlar hisobga olinmagan. Suvning yetib borish vaqti o‘nlab daqiqaga, chuqurlik bir necha metrga farq qilishi mumkin. Ayrim uylarning balandligi maydoniga qarab taxmin qilingan. Ochiq xaritalarda uylari chizilmagan qishloqlarda uylar yer qoplami xaritasiga qarab joylashtirilgan.",
+    "limits": "Chorvoq va Chordara suv omborlari hamda Sirdaryo tubining ochiq o‘lchovlari yo‘q. Omborlar tubi qirg‘oq chizig‘i va pasportdagi hajm bo‘yicha tiklangan, Sirdaryo o‘zani taxminiy olingan. Ko‘priklar, quyi oqimdagi boshqa to‘g‘onlar, yomg‘ir kanalizatsiyasi va suv oqizib keladigan qoldiqlar hisobga olinmagan. Suvning yetib borish vaqti o‘nlab daqiqaga, chuqurlik bir necha metrga farq qilishi mumkin. Ayrim uylarning balandligi maydoniga qarab taxmin qilingan. Ochiq xaritalarda uylari chizilmagan qishloqlarda uylar yer qoplami xaritasiga qarab joylashtirilgan.",
     "dataH": "Ma’lumotlar",
     "data": "Relyef: Copernicus DEM GLO‑30 © DLR e.V. 2010–2014, © Airbus Defence and Space GmbH 2014–2018, Yevropa Ittifoqi va ESA taqdim etgan. Surat: Copernicus Sentinel‑2, 2025-yil 4-iyul. Binolar va nomlar: © OpenStreetMap ishtirokchilari, Overture Maps Foundation (ODbL). Yer qoplami: ESA WorldCover 2021 (CC BY 4.0). Xarita atrofidagi yerlar: relyefi ETOPO 2022 (NOAA), ranglari Blue Marble (NASA)."
   },
   "model": {
     "title": "Chorvoq to‘g‘oni o‘pirilsa, nima bo‘ladi: shaharlar bo‘yicha vaqt va chuqurlik",
-    "desc": "Chorvoq to‘g‘oni o‘pirilsa, suv Chirchiq, Toshkent va Chinozga qachon yetib boradi? 14 ta joy bo‘yicha jadval, chuqurlik, oqim tezligi, hisoblash usuli va manbalar.",
+    "desc": "Chorvoq to‘g‘oni o‘pirilsa, suv Chirchiq, Toshkent va Chinozga qachon yetib boradi? 15 ta joy bo‘yicha jadval, chuqurlik, oqim tezligi, hisoblash usuli va manbalar.",
     "h1": "Chorvoq to‘g‘oni o‘pirilsa, nima bo‘ladi",
     "lead": "Hisob-kitobga ko‘ra, suv G‘azalkentga {gazalkent}da, Chirchiqqa {chirchik}da, Toshkent janubidagi Qo‘yliqqa {kuylyuk}da yetib boradi. Bu faraziy ssenariy, prognoz emas.",
     "open": "3D xaritani ochish",
     "tableH": "Suv qachon yetib boradi", "cols": ["Joy", "Vaqt, soat:daqiqa", "Chuqurlik (gacha)", "Tezlik (gacha)"], "kmh": "{v} km/soat",
     "note": "Vaqt to‘g‘on yuvila boshlagan paytdan to birinchi uylarni suv bosguncha hisoblangan. Suv bosgan har o‘nta uyning to‘qqiztasida chuqurlik va tezlik jadvaldagidan oshmaydi.",
     "courseH": "Voqealar rivoji",
-    "course": ["Suv to‘g‘onni 1 soat 41 daqiqa davomida yuvadi. Oqim 86-daqiqada eng kuchli bo‘ladi: soniyasiga 330 ming kub metrga yaqin. To‘rt soatdan keyin omborda suvning taxminan 2 foizi qoladi.", "G‘azalkentgacha bo‘lgan tor vodiyda chuqurlik 40 metrga yetadi va undan ham oshadi. Chirchiqdan pastda oqim tekislikka chiqadi, yoyiladi va sekinlashadi. Suv o‘n bir yarim soatdan keyin eng keng yoyiladi: shu paytda 1090 km² ga yaqin yer suv ostida bo‘ladi. Sirdaryo yaqinidagi Chinozga suv {chinaz}da yetib boradi."],
+    "course": ["Suv to‘g‘onni 1 soat 41 daqiqa davomida yuvadi. Oqim 86-daqiqada eng kuchli bo‘ladi: soniyasiga 330 ming kub metrga yaqin. To‘rt soatdan keyin omborda suvning taxminan 2 foizi qoladi.", "G‘azalkentgacha bo‘lgan tor vodiyda chuqurlik 40 metrga yetadi va undan ham oshadi. Chirchiqdan pastda oqim tekislikka chiqadi, yoyiladi va sekinlashadi. Suv taxminan o‘n uch soatdan keyin eng keng yoyiladi: shu paytda 1120 km² ga yaqin yer suv ostida bo‘ladi. Sirdaryo yaqinidagi Chinozga suv {chinaz}da yetib boradi.", "Keyin suv Sirdaryo bo‘ylab quyiga oqadi va hisob boshidan taxminan o‘n yetti soat o‘tib Chordara suv omboriga yetib boradi. Sutka oxirida ombordagi suv sathi taxminan yarim metrga ko‘tarilgan, 820 km² ga yaqin yer esa hali suv ostida bo‘ladi. Hisobga ko‘ra, suv Chordara to‘g‘onidan oshib o‘tmaydi."],
     "faqH": "Savollar",
     "faq": [
       ["Toshkentni suv bosadimi?", "Qisman. Chirchiq daryosi bo‘yidagi Qo‘yliq, Bektemir va Sergelini suv bosadi. Qo‘yliqda chuqurlik 7,7 m ga yetadi. Markaz deyarli zarar ko‘rmaydi: {center}dan keyin kanallar bo‘yida sayoz suv paydo bo‘ladi va binolarning taxminan 4 foiziga yetadi."],

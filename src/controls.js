@@ -1,11 +1,11 @@
 import * as THREE from 'three';
-import { clamp, lerp, smooth, HALF, R_EARTH } from './geo.js';
+import { clamp, lerp, smooth, inside, BOX, R_EARTH } from './geo.js';
 
 const V = () => new THREE.Vector3();
 // Навигация как в Google Earth: хватаем точку на земле, колесо приближает к курсору, правая кнопка — наклон и поворот.
 export class Controls {
   constructor(cam, el, ground) {
-    this.cam = cam; this.el = el; this.ground = ground; this.p = { x: 0, y: 900, z: 0, d: 9000, az: 0, tilt: 0.9 }; this.g = { ...this.p }; this.ptr = new Map(); this.vel = [0, 0]; this.fly = null; this.min = 90; this.max = 150000; this.onuser = () => {}; this.onclick = () => {}; this.moved = 0; this.bind(); this.apply();
+    this.cam = cam; this.el = el; this.ground = ground; this.p = { x: 0, y: 900, z: 0, d: 9000, az: 0, tilt: 0.9 }; this.g = { ...this.p }; this.ptr = new Map(); this.vel = [0, 0]; this.fly = null; this.min = 90; this.max = innerWidth < innerHeight ? 270000 : 210000; this.onuser = () => {}; this.onclick = () => {}; this.moved = 0; this.bind(); this.apply();
   }
   bind() {
     const el = this.el; el.style.touchAction = 'none';
@@ -24,7 +24,7 @@ export class Controls {
   }
   // переносим центр вращения на землю в середине экрана, не двигая камеру
   anchor() {
-    const r = this.el.getBoundingClientRect(), o = this.off || [0, 0], h = this.hit(r.left + r.width / 2 + o[0], r.top + r.height / 2 + o[1]); const p = this.p, c = this.cam.position; if (h) { const d = h.distanceTo(c); if (d < this.max && d > 5 && Math.max(Math.abs(h.x), Math.abs(h.z)) <= this.room(d)) { p.x = h.x; p.y = h.y; p.z = h.z; p.d = d; p.tilt = Math.acos(clamp((c.y - h.y) / d, -0.2, 1)); } } Object.assign(this.g, p);
+    const r = this.el.getBoundingClientRect(), o = this.off || [0, 0], h = this.hit(r.left + r.width / 2 + o[0], r.top + r.height / 2 + o[1]); const p = this.p, c = this.cam.position; if (h) { const d = h.distanceTo(c); if (d < this.max && d > 5 && inside(h.x, h.z, this.room(d))) { p.x = h.x; p.y = h.y; p.z = h.z; p.d = d; p.tilt = Math.acos(clamp((c.y - h.y) / d, -0.2, 1)); } } Object.assign(this.g, p);
   }
   start() {
     const q = [...this.ptr.values()]; if (q.length === 1) { this.grab = this.hit(q[0].x, q[0].y); } else if (q.length === 2) { const [a, b] = q; this.pp = { d: Math.hypot(a.x - b.x, a.y - b.y), a: Math.atan2(b.y - a.y, b.x - a.x), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, y0: (a.y + b.y) / 2, d0: Math.hypot(a.x - b.x, a.y - b.y), a0: Math.atan2(b.y - a.y, b.x - a.x), mode: 0 }; this.grab = this.hit(this.pp.x, this.pp.y); }
@@ -47,9 +47,9 @@ export class Controls {
   }
   to(o, dur = 1.8) { this.vel = [0, 0]; const a = { ...this.p }, b = { ...this.p, ...o }; this.fence(b); if (o.y === undefined) b.y = this.ground(b.x, b.z); let da = b.az - a.az; da = Math.atan2(Math.sin(da), Math.cos(da)); b.az = a.az + da; const L = Math.hypot(b.x - a.x, b.z - a.z); this.fly = { a, b, t: 0, dur: dur + Math.min(2.2, L / 45000), hop: Math.max(0, Math.log((L * 0.75) / Math.max(a.d, b.d))) }; }
   // За карту улететь нельзя: точка обзора держится внутри, с высотой ближе к середине, а сама камера не выходит за край
-  room(d) { return lerp(HALF - 4000, HALF * 0.5, smooth(25000, this.max, d)); }
-  fence(o) { o.d = clamp(o.d, this.min, this.max); const l = this.room(o.d); o.x = clamp(o.x, -l, l); o.z = clamp(o.z, -l, l); }
-  lean(o) { const E = HALF - 1500, a = Math.sin(o.az) * o.d, b = Math.cos(o.az) * o.d, m = Math.min((E - Math.sign(a) * o.x) / Math.max(Math.abs(a), 1), (E - Math.sign(b) * o.z) / Math.max(Math.abs(b), 1)); if (Math.sin(o.tilt) > m) o.tilt = Math.asin(clamp(m, 0, 1)); }
+  room(d) { return lerp(4000, 45000, smooth(25000, 150000, d)); }
+  fence(o) { o.d = clamp(o.d, this.min, this.max); const m = this.room(o.d); o.x = clamp(o.x, BOX.x0 + m, BOX.x1 - m); o.z = clamp(o.z, BOX.z0 + m, BOX.z1 - m); }
+  lean(o) { const E = 1500, a = Math.sin(o.az) * o.d, b = Math.cos(o.az) * o.d, m = Math.min((a > 0 ? BOX.x1 - E - o.x : o.x - BOX.x0 - E) / Math.max(Math.abs(a), 1), (b > 0 ? BOX.z1 - E - o.z : o.z - BOX.z0 - E) / Math.max(Math.abs(b), 1)); if (Math.sin(o.tilt) > m) o.tilt = Math.asin(clamp(m, 0, 1)); }
   update(dt) {
     const p = this.p, g = this.g; this.fence(g);
     if (this.fly) { const f = this.fly; f.t = Math.min(1, f.t + dt / f.dur); const k = f.t < 0.5 ? 4 * f.t ** 3 : 1 - (-2 * f.t + 2) ** 3 / 2; for (const q of ['x', 'y', 'z', 'az', 'tilt']) p[q] = lerp(f.a[q], f.b[q], k); p.d = Math.exp(lerp(Math.log(f.a.d), Math.log(f.b.d), k) + f.hop * Math.sin(Math.PI * k)); if (f.t > 0.9) p.y = lerp(p.y, this.ground(p.x, p.z), 0.1); Object.assign(g, p); if (f.t >= 1) this.fly = null; }

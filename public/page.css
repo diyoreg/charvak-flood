@@ -11,5 +11,5 @@ h1{font-size:clamp(28px,6vw,40px);line-height:1.15;letter-spacing:-.015em;margin
 .lead{font-size:20px;line-height:1.45}.dim{color:var(--dim);font-size:15px}
 .hero{display:block;position:relative;margin:26px 0;border-radius:22px;overflow:hidden}.hero img{display:block;width:100%;height:auto}.hero b{position:absolute;left:16px;bottom:16px;background:var(--y);color:#111;padding:11px 20px;border-radius:22px;font-size:16px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid #262626;vertical-align:top;font-weight:400}thead th{color:var(--dim);font-size:14px}tbody th{color:#fff}small{display:block;color:var(--dim);font-size:14px}td{white-space:nowrap}
-footer{margin-top:52px;padding-bottom:44px;color:var(--dim);font-size:15px}
+footer{margin-top:52px;padding-bottom:44px;color:var(--dim);font-size:15px;text-align:center}
 @media(max-width:480px){body{font-size:16px}th,td{padding-right:8px;font-size:15px}thead th{font-size:13px}}

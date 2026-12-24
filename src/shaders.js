@@ -10,21 +10,21 @@ vec3 skyColor(vec3 d){
 }
 vec3 haze(vec3 col,vec3 w){
   vec3 v=w-uCam; float d=length(v); vec3 r=v/d; float b=1./2600.;
-  float h0=max(uCam.y-300.,0.),k=r.y*b; float a=exp(-h0*b)*(abs(k*d)>1e-3?(1.-exp(-k*d))/k:d);
+  float h0=max(uCam.y-300.,0.),k=r.y*b,e0=exp(-h0*b); float a=abs(k*d)>1e-3?(e0-exp(-h0*b-k*d))/k:e0*d; // разность экспонент, а не их произведение: с высоты 200 км оно переполняется
   float f=1.-exp(-a*uHaze); vec3 hc=mix(skyColor(normalize(vec3(r.x,.03,r.z))),vec3(.50,.63,.80),.35);
   return mix(col,hc,f*.94);
 }
 // Земля вокруг карты: грубый рельеф и цвет двух масштабов, по краю карты к ним плавно переходит подробная земля
 uniform sampler2D uFHe,uFCe; uniform float uFarK,uFarS;
-float edgeOf(vec2 p){ return max(smoothstep(74420.,81320.,max(p.x,abs(p.y))),smoothstep(78920.,81320.,-p.x)); }
-float edgeSoft(vec2 p){ return max(edgeOf(p),smoothstep(73920.,81020.,-p.x)); } // цвет и вода уходят мягче рельефа
+float edgeOf(vec2 p){ return max(max(smoothstep(74420.,81320.,max(p.x,-p.y)),smoothstep(78920.,81320.,p.y)),smoothstep(140300.,146600.,-p.x)); }
+float edgeSoft(vec2 p){ return max(edgeOf(p),max(smoothstep(68000.,81320.,max(p.x,abs(p.y))),smoothstep(130000.,146600.,-p.x))); } // цвет уходит мягче рельефа и воды
 vec3 horizon(vec3 r){ return mix(skyColor(normalize(vec3(r.x,.03,r.z))),vec3(.50,.63,.80),.35); }
 vec3 light(vec3 N){ float nl=max(dot(N,uSun),0.); return vec3(1.10,1.04,.94)*mix(1.,nl/uSun.y,.62)*.86+vec3(.10,.13,.17)*(.6+.4*N.y); }
 vec3 lin(vec3 c){ return c*c*(c*.305+.695); }
 vec3 finish(vec3 c){ c=max(c*1.02,0.); c=c*(1.+c*.20)/(1.+c*.30); c=pow(clamp(c,0.,1.),vec3(1./2.2)); c=mix(c,c*c*(3.-2.*c),.42); float l=dot(c,vec3(.3,.59,.11)); return clamp(mix(vec3(l),c,1.14),0.,1.); }
 `;
 export const WATER = /* glsl */`
-uniform sampler2D uWA,uWB,uArr,uFlow,uPeak; uniform float uMix,uT,uRamp; uniform vec4 uGridW,uGridA; uniform vec4 uAxis; // axis: cos,sin,ox,oz
+uniform sampler2D uWA,uWB,uArr,uFlow,uPeak; uniform float uMix,uT,uRamp; uniform vec4 uGridW,uGridB,uLimA,uLimB; uniform float uSplit; uniform vec4 uAxis; // axis: cos,sin,ox,oz
 uniform vec2 uDamA,uDamT,uDamN; uniform float uDamL,uCrest,uZb,uWb,uS0; uniform float uLakeFlow;
 vec2 sc(vec2 p){ vec2 d=vec2(p.x-uAxis.z,uAxis.w-p.y); return vec2(d.x*uAxis.x+d.y*uAxis.y,-d.x*uAxis.y+d.y*uAxis.x); }
 vec2 damSU(vec2 p){ vec2 d=p-uDamA; return vec2(dot(d,uDamT),dot(d,uDamN)); }
@@ -34,17 +34,17 @@ float damGround(float g,vec2 su,out float cut){
   float body=uCrest-max(0.,abs(su.y)-6.)*.5; float sn=su.x-uS0+5.*sin(su.y*.052+1.3)+3.5*sin(su.y*.131+su.x*.043)+2.*sin(su.y*.31-su.x*.11); float notch=uZb+max(0.,abs(sn)-.5*uWb)/.7;
   float z=max(g,min(body,notch)); cut=smoothstep(.4,3.,body-z)*step(g+.5,body); return z;
 }
-// расчётная сетка кончается за Чиназом: у её границы вода плавно сходит на нет, а не обрывается по линейке
-float modelFade(vec2 q){ vec2 a=q-uGridW.xy,b=1./uGridW.zw-a; return smoothstep(300.,7200.,a.x)*smoothstep(0.,2500.,min(a.y,b.y)); }
-float level(vec2 q){ vec2 u=(q-uGridW.xy)*uGridW.zw; vec2 a=texture(uWA,u).rg,b=texture(uWB,u).rg; return mix(a.x+a.y,b.x+b.y,uMix); }
+// сетка воды — буква Г: долина Чирчика и, повёрнутая набок, долина Сырдарьи. В текстуре блоки лежат друг под другом
+vec2 wuv(vec2 q){ bool b=q.x<uSplit; vec2 a=b?q.yx-uGridB.xy:q-uGridW.xy; vec4 l=b?uLimB:uLimA; return any(lessThan(a,l.xy))||any(greaterThan(a,l.zw))?vec2(0.):a*uGridW.zw; }
+float level(vec2 u){ vec2 a=texture(uWA,u).rg,b=texture(uWB,u).rg; return mix(a.x+a.y,b.x+b.y,uMix); }
 // видимая глубина: приход фронта берётся из карты времени, поэтому граница движется непрерывно между кадрами
 float waterDepth(vec2 p,vec2 q,float g,vec2 su,out float wl,out float age,out vec4 fl){
-  vec2 u=(q-uGridW.xy)*uGridW.zw; wl=0.;age=-1.;fl=vec4(.5,.5,0.,0.);
-  if(u.x<=.001||u.y<=.001||u.x>=.999||u.y>=.999) return -1.;
-  fl=texture(uFlow,u); float arr=texture(uArr,(q-uGridA.xy)*uGridA.zw).r; age=uT-arr;
+  vec2 u=wuv(q); wl=0.;age=-1.;fl=vec4(.5,.5,0.,0.);
+  if(u.y<=0.) return -1.;
+  fl=texture(uFlow,u); float arr=texture(uArr,u).r; age=uT-arr;
   float iw=smoothstep(.22,.5,fl.a); if(su.x>-60.&&su.x<uDamL+60.&&su.y>9.&&su.y<330.) iw=0.;
   float k=max(iw,clamp(age/uRamp,0.,1.)); if(k<=0.) return -1.;
-  wl=level(q); float d=wl-g; return d>0.?d*(iw>.5?1.:sqrt(k)):d;
+  wl=level(u); float d=wl-g; return d>0.?d*(iw>.5?1.:sqrt(k)):d;
 }
 `;
 export const TERRAIN_VS = /* glsl */`
@@ -63,7 +63,7 @@ void main(){
   if(d>1.&&near>0.){ float sp=fl.b*4.*pow(d,.667); if(su.y<25.&&sc(w.xz).x>sc(uDamA).x-1800.) sp*=uLakeFlow; vec2 dl=fl.rg*2.-1.; vec2 dir=vec2(dl.x*uAxis.x-dl.y*uAxis.y,-(dl.x*uAxis.y+dl.y*uAxis.x));
     float a=fract(uAnim),b=fract(uAnim+.5); vec2 u=w.xz/310.; float wv=mix(textureLod(uWaves,u-dir*.6*(a-.5),2.).b,textureLod(uWaves,u+vec2(.37,.71)-dir*.6*(b-.5),2.).b,abs(a*2.-1.));
     d=max(.4,d+(wv-.34)*clamp((sp-3.)*.75,0.,9.)*near*smoothstep(1.,8.,d)); }
-  w.y=g+max(d,0.)*(1.-edgeSoft(w.xz))*modelFade(sc(w.xz)); vW=w; float r=distance(w.xz,uCam.xz); w.y-=r*r*uCurv.x+position.y*modelMatrix[0][0]*.06; vSk=position.y;
+  w.y=g+max(d,0.)*(1.-edgeOf(w.xz)); vW=w; float r=distance(w.xz,uCam.xz); w.y-=r*r*uCurv.x+position.y*modelMatrix[0][0]*.06; vSk=position.y;
   gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);
 }`;
 export const TERRAIN_FS = (q) => /* glsl */`
@@ -74,37 +74,41 @@ vec4 flowTex(vec2 p,vec2 v,float tile){
   vec2 u=p/tile; float a=fract(uAnim),b=fract(uAnim+.5); vec2 off=v;
   vec4 x=texture(uWaves,u-off*(a-.5)),y=texture(uWaves,u+vec2(.37,.71)-off*(b-.5)); return mix(x,y,abs(a*2.-1.));
 }
+float streak(vec2 q,float k){ return mix(texture(uWaves,vec2(q.x/1500.+uFlowT*3.,q.y/170.)).b,texture(uWaves,vec2(q.x/7600.+uFlowT,q.y/820.)).b,k); }
 void main(){
   vec2 p=vW.xz,uv=(p-uTile.xy)*uTile.z,hu=(uv*256.+.5)/257.; float g=uBase+texture(uH,hu).r; vec2 su=damSU(p); float cut; float g0=g; g=damGround(g,su,cut);
   vec3 V=uCam-vW; float dist=length(V); V/=dist;
   vec3 im=texture(uI,(p-uITile.xy)*uITile.z).rgb; vec2 nn=texture(uN,hu).rg*2.-1.;
   // новый тайл проступает поверх прежнего, а не выскакивает
   if(uFade<1.){ vec2 u2=(p-uTile2.xy)*uTile2.z; im=mix(textureLod(uI2,u2,0.).rgb,im,uFade); nn=mix(textureLod(uN2,(u2*256.+.5)/257.,0.).rg*2.-1.,nn,uFade); }
-  float ed=edgeSoft(p),ek=edgeOf(p)*uFarK; if(ed*uFarK>0.){ vec2 u=p/uFarS+.5; vec4 fh=textureLod(uFHe,u,0.); g=mix(g,fh.x,ek); im=mix(im,textureLod(uFCe,u,0.).rgb,ed*uFarK); nn=mix(nn,fh.yz,ek); }
+  float ed=edgeOf(p),ek=ed*uFarK; if(ek>0.){ vec2 u=p/uFarS+.5; vec4 fh=textureLod(uFHe,u,0.); g=mix(g,fh.x,ek); nn=mix(nn,fh.yz,ek); }
+  float es=edgeSoft(p)*uFarK; if(es>0.) im=mix(im,textureLod(uFCe,p/uFarS+.5,0.).rgb,es);
   vec3 alb=lin(im); vec3 N=vec3(nn.x,sqrt(max(0.,1.-dot(nn,nn))),nn.y);
   float dam=step(.05,g-g0);
   ${q > 0 ? `float gr=texture(uGrain,p/61.).r*.55+texture(uGrain,p/13.).r*.45; float gf=exp(-dist/2600.); float grn=smoothstep(.0,.05,alb.g-max(alb.r,alb.b)*1.02); float can=texture(uGrain,p/27.+vec2(.3,.1)).r; alb*=1.+((gr-.5)*1.3+grn*(can-.52)*2.6)*gf;` : 'float gr=.5,gf=0.;'}
   if(dam>.5||cut>.01){ vec3 gn=normalize(cross(dFdx(vW),dFdy(vW))); if(gn.y<0.) gn=-gn; N=normalize(mix(N,gn,.9)); }
   alb=mix(alb,vec3(.215,.150,.092)*(.75+gr*.5),cut);
   float wl,age; vec4 fl; float d=waterDepth(p,sc(p),g,su,wl,age,fl);
-  float wf=(1.-ed)*modelFade(sc(p)); bool lake=su.y<25.&&sc(p).x>sc(uDamA).x-1800.;
+  float wf=1.-ed; bool lake=su.y<25.&&sc(p).x>sc(uDamA).x-1800.;
   // мокрый ил там, где вода уже прошла
-  vec4 pk=texture(uPeak,(sc(p)-uGridW.xy)*uGridW.zw); float over=pk.x+pk.y-g;
+  vec4 pk=texture(uPeak,wuv(sc(p))); float over=pk.x+pk.y-g;
   if(!lake&&dam<.5&&age>0.&&over>0.&&uT>pk.z-60.){ float m=smoothstep(-.05,.55,over+(gr-.5)*.55)*.80; float l=dot(alb,vec3(.3,.6,.1)); alb=mix(alb,vec3(.185,.135,.085)*(.50+2.1*l)*(.8+gr*.4),m*wf); }
   if(lake&&fl.a>.5&&wl>0.&&d<0.) alb*=mix(.62,1.,smoothstep(0.,14.,-d));
   vec3 col=alb*light(N);
   if(d>0.005){
-    float sp=fl.b*4.*pow(d,.667); if(lake) sp*=uLakeFlow;
+    float sp=fl.b*4.*pow(d,.667); if(lake) sp*=uLakeFlow; else if(age<=0.) sp*=.35; // до волны река течёт спокойно
+    float still=lake?0.:smoothstep(.86,.97,fl.a); // Чардара: муть расходится по озеру постепенно
     vec2 dl=fl.rg*2.-1.; vec2 dir=vec2(dl.x*uAxis.x-dl.y*uAxis.y,-(dl.x*uAxis.y+dl.y*uAxis.x)); dir/=max(length(dir),.05);
-    float turb=lake?smoothstep(.25,4.6,sp)*smoothstep(0.,300.,uT):max(smoothstep(0.,10.,age),1.-smoothstep(.2,.45,fl.a));
+    float turb=lake?smoothstep(.25,4.6,sp)*smoothstep(0.,300.,uT):max(age>0.?smoothstep(0.,mix(10.,2600.,still),age+still*(texture(uWaves,p/23000.).b-.4)*1500.):0.,1.-smoothstep(.2,.45,fl.a));
     float lv=log2(max(dist,60.)*.11),lf=floor(lv),t1=exp2(lf),fr=lv-lf; vec2 vv=dir*clamp(.05+sp*.085,0.,.8);
     vec4 w1=flowTex(p,vv,t1*1.7);${q > 1 ? ' w1=mix(w1,flowTex(p,vv,t1*3.4),fr);' : ''}
     float big=${q > 0 ? 'flowTex(p,dir*.35,max(t1*11.,900.)).b' : '.4'}; float str=w1.b;${q > 1 ? ' { vec2 e=dir*t1*.8; str=w1.b*.42+flowTex(p+e,vv,t1*5.3).b*.40+flowTex(p-e,vv,t1*5.3).b*.40; }' : ''}
     // струи вдоль долины: вытянутый шум, снесённый течением
-    vec2 sq=sc(p)+(w1.rg-.5)*30.; float fk=smoothstep(3500.,16000.,dist); float stk=${q > 0 ? 'mix(texture(uWaves,vec2(sq.x/1500.+uFlowT*3.,sq.y/170.)).b,texture(uWaves,vec2(sq.x/7600.+uFlowT,sq.y/820.)).b,fk)' : '.38'}; if(lake) stk=mix(.38,stk,uLakeFlow);
+    vec2 q0=sc(p),nj=(w1.rg-.5)*30.; float fk=smoothstep(3500.,16000.,dist); float stk=${q > 0 ? 'streak(q0+nj,fk)' : '.38'};${q > 0 ? ' float sy=1.-smoothstep(-10000.,-3000.,q0.x); if(sy>0.) stk=mix(stk,streak(vec2(dot(q0,vec2(.311,-.950)),dot(q0,vec2(.950,.311)))+nj,fk),sy);' : ''} // ниже Чиназа течёт уже Сырдарья, поперёк долины Чирчика
+     if(lake) stk=mix(.38,stk,uLakeFlow);
     vec2 wn=(w1.rg*2.-1.); float rough=clamp(.05+sp*.05,0.05,.5)*(lake?1.:mix(1.,.28,smoothstep(2500.,14000.,dist)));
     vec3 WN=normalize(vec3(wn.x*rough,1.,wn.y*rough));
-    float fz=sp/sqrt(9.81*d+.4); float front=lake?0.:exp(-max(age,0.)/max(uRamp*.6,16.))*step(0.,age);
+    float fz=sp/sqrt(9.81*d+.4); float front=lake?0.:(1.-still)*exp(-max(age,0.)/max(uRamp*.6,16.))*step(0.,age);
     float jet=exp(-max(abs(su.y-60.)-160.,0.)/420.)*step(-60.,su.y+200.)*smoothstep(-260.,0.,su.x)*(1.-smoothstep(uDamL,uDamL+260.,su.x))*uLakeFlow;
     float fo=clamp((sp-2.8)/13.,0.,.66)+smoothstep(.7,1.4,fz)*.2+front*.85+jet*.22+(stk-.40)*1.05*smoothstep(2.,7.,sp)+(big-.35)*.3*smoothstep(2.,6.,sp); fo*=smoothstep(.05,.8,d);
     float foam=smoothstep(.98-fo*1.04,1.40-fo*.78,str*1.08+.06*fr)*step(.01,fo);

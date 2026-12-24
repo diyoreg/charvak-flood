@@ -11,7 +11,9 @@ export class Water {
     const mk = () => { const t = new THREE.DataTexture(new Uint16Array(meta.ns * meta.nc * 2), meta.ns, meta.nc, THREE.RGFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; return t; };
     this.A = mk(); this.B = mk(); u.uWA.value = this.A; u.uWB.value = this.B;
     const c = Math.cos(meta.ang), s = Math.sin(meta.ang); u.uAxis.value.set(c, s, meta.O[0] - CX, CY - meta.O[1]);
-    u.uGridW.value.set(meta.S0, meta.C0, 1 / (meta.ns * meta.cell), 1 / (meta.nc * meta.cell)); u.uGridA.value.set(meta.S0, meta.C0, 1 / (meta.ans * meta.acell), 1 / (meta.anc * meta.acell));
+    const g = meta.cell, a = meta.a, b = meta.b, e = 1.01 * g; u.uSplit.value = meta.split;
+    // начало каждого блока в метрах атласа; у блока Б строки и столбцы переставлены
+    u.uGridW.value.set(a.s, a.c, 1 / (meta.ns * g), 1 / (meta.nc * g)); u.uLimA.value.set(0, e, a.ns * g, a.nc * g - e); u.uGridB.value.set(b.c, b.s - b.row * g, 0, 0); u.uLimB.value.set(0, b.row * g + e, b.nc * g, (b.row + b.ns) * g);
     const D = meta.dam, dx = D.b[0] - D.a[0], dy = D.b[1] - D.a[1], L = Math.hypot(dx, dy); u.uDamA.value.set(D.a[0] - CX, CY - D.a[1]); u.uDamT.value.set(dx / L, -dy / L); u.uDamN.value.set(dy / L, dx / L); u.uDamL.value = L; u.uCrest.value = D.crest; u.uS0.value = meta.breach.s0;
     this.Qm = Math.max(...meta.Q);
   }
@@ -43,11 +45,10 @@ export class Water {
   breach(t) { const b = this.m.breach, p = 0.5 * (1 - Math.cos(Math.PI * Math.min(1, t / b.tf))); this.u.uZb.value = t < 1 ? 2000 : b.zStart + (b.zEnd - b.zStart) * p; this.u.uWb.value = b.wStart + (b.wEnd - b.wStart) * p; }
   dam(x, z, g) { const u = this.u, dx = x - u.uDamA.value.x, dz = z - u.uDamA.value.y, s = dx * u.uDamT.value.x + dz * u.uDamT.value.y, n = dx * u.uDamN.value.x + dz * u.uDamN.value.y; if (s < -60 || s > u.uDamL.value + 60 || Math.abs(n) > 340) return g; return Math.max(g, Math.min(u.uCrest.value - Math.max(0, Math.abs(n) - 6) / 2, u.uZb.value + Math.max(0, Math.abs(s - u.uS0.value) - u.uWb.value / 2) / 0.7)); }
   // замер в точке: глубина сейчас, скорость, время прихода
-  // дальше Сырдарьи расчёта нет
-  beyond(x, z) { const m = this.m, a = this.u.uAxis.value; return (x - a.z) * a.x + (a.w - z) * a.y < m.S0 + 1500; }
+  cell(s, c) { const m = this.m, b = s < m.split, k = b ? m.b : m.a, i = Math.floor(((b ? c - k.c : s - k.s)) / m.cell), j = Math.floor((b ? s - k.s : c - k.c) / m.cell); return i < 0 || j < 0 || i >= (b ? k.nc : k.ns) || j >= (b ? k.ns : k.nc) ? null : [b ? c - k.c : s - k.s, (b ? s - k.s + k.row * m.cell : c - k.c)]; }
   probe(x, z, g) {
-    const m = this.m, a = this.u.uAxis.value, dx = x - a.z, dn = a.w - z, s = dx * a.x + dn * a.y, c = -dx * a.y + dn * a.x, i = Math.floor((s - m.S0) / m.cell), j = Math.floor((c - m.C0) / m.cell); if (i < 0 || j < 0 || i >= m.ns || j >= m.nc) return null;
-    const k = (j * m.ns + i), v = (d) => half(d[k * 2]) + half(d[k * 2 + 1]), A = v(this.A.image.data), B = v(this.B.image.data), mx = this.u.uMix.value, wl = A + (B - A) * mx, ai = Math.floor((s - m.S0) / m.acell), aj = Math.floor((c - m.C0) / m.acell), arr = this.arr[Math.min(aj, m.anc - 1) * m.ans + ai];
+    const m = this.m, a = this.u.uAxis.value, dx = x - a.z, dn = a.w - z, s = dx * a.x + dn * a.y, c = -dx * a.y + dn * a.x, at = this.cell(s, c); if (!at) return null; const i = Math.floor(at[0] / m.cell), j = Math.floor(at[1] / m.cell);
+    const k = (j * m.ns + i), v = (d) => half(d[k * 2]) + half(d[k * 2 + 1]), A = v(this.A.image.data), B = v(this.B.image.data), mx = this.u.uMix.value, wl = A + (B - A) * mx, ai = Math.min(m.ans - 1, Math.floor(at[0] / m.acell)), aj = Math.min(m.anc - 1, Math.floor(at[1] / m.acell)), arr = this.arr[aj * m.ans + ai];
     const init = this.flow[k * 4 + 3] > 90, on = init || this.shown / 6 >= arr, d = on ? Math.max(0, wl - g) : 0, V = (this.flow[k * 4 + 2] / 255) * 4 * d ** 0.667 * (init && this.lakeSide(x, z) ? this.u.uLakeFlow.value : 1); return { depth: d, speed: V, arrival: arr >= 30000 ? null : arr * 6, init, level: wl };
   }
   lakeSide(x, z) { const u = this.u; return (x - u.uDamA.value.x) * u.uDamN.value.x + (z - u.uDamA.value.y) * u.uDamN.value.y < 0; }

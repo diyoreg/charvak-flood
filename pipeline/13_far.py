@@ -17,22 +17,23 @@ SUN=np.array([.5587,.7314,.3912]); lin=lambda c:c*c*(c*.305+.695)
 def normal(h,cell): gy,gx=np.gradient(h,cell); m=1/np.sqrt(1+gx*gx+gy*gy); return np.stack([-gx*m,m,-gy*m],-1)
 def light(n): nl=np.maximum(n@SUN,0)[...,None]; return np.array([1.10,1.04,.94])*(.38+.62*nl/SUN[1])*.86+np.array([.10,.13,.17])*(.6+.4*n[...,1:2])
 def finish(c): c=np.maximum(c*1.02,0); c=c*(1+c*.2)/(1+c*.3); c=np.clip(c,0,1)**(1/2.2); c=c+(c*c*(3-2*c)-c)*.42; l=(c@np.array([.3,.59,.11]))[...,None]; return np.clip(l+(c-l)*1.14,0,1)
-im=np.load(work+'/img10.npy',mmap_mode='r'); w=IMG_N//64; f8=np.stack([np.asarray(im[i*8:(i+1)*8]).reshape(8,w*8,8,3).astype('f4').mean((0,2)) for i in range(w*8)])/255; f8=np.clip(.02+.93*f8+.16*f8*(1-f8)-.17*f8**3,0,1) # та же тональная кривая, что у тайлов в 07_tiles.py
-g8=np.load(work+'/dem20_raw.npy').reshape(w*8,4,w*8,4).mean((1,3)); see=finish(lin(f8)*light(normal(g8,80.))).reshape(w,8,w,8,3).mean((1,3)); lc=light(normal(R[0],640.))[(NA-w)//2:(NA+w)//2,(NA-w)//2:(NA+w)//2]
-s2=f8.reshape(w,8,w,8,3).mean((1,3)); raw2=s2*255
+w=IMG_N//64; W0=w//2; cl=26 # запад: первые 26 столбцов по 640 м — без снимка
+f8=np.concatenate([np.stack([np.asarray(im[i*8:(i+1)*8]).reshape(8,-1,8,3).astype('f4').mean((0,2)) for i in range(w*8)]) for im in(np.load(work+'/imgw.npy',mmap_mode='r'),np.load(work+'/img10.npy',mmap_mode='r'))],1)[:,cl*8:]/255; wx=w+W0-cl; f8=np.clip(.02+.93*f8+.16*f8*(1-f8)-.17*f8**3,0,1) # та же тональная кривая, что у тайлов в 07_tiles.py
+g8=np.concatenate([np.load(work+'/west_raw.npy'),np.load(work+'/dem20_raw.npy')],1).reshape(w*8,4,-1,4).mean((1,3))[:,cl*8:]; see=finish(lin(f8)*light(normal(g8,80.))).reshape(w,8,wx,8,3).mean((1,3)); i0=(NA-w)//2; BX=(slice(i0,i0+w),slice(i0-W0+cl,i0+w)); lc=light(normal(R[0],640.))[BX]
+s2=f8.reshape(w,8,wx,8,3).mean((1,3)); raw2=s2*255
 for _ in range(14): s2=np.clip(s2*(np.maximum(see,.01)/np.maximum(finish(lin(s2)*lc),.01))**.6,.03,1)
 print('снимок → с учётом теней',raw2.mean((0,1)).round(),(s2*255).mean((0,1)).round(),'невязка',np.abs(finish(lin(s2)*lc)-see).mean().round(4)); s2=(s2*255).astype('f4')
-ca=np.stack(R[1:4],-1); cb=np.stack(R[5:8],-1); i0=(NA-w)//2; ov=ca[i0:i0+w,i0:i0+w]
+ca=np.stack(R[1:4],-1); cb=np.stack(R[5:8],-1); 
 # Цвет учим на снимке внутри карты: он зависит от Blue Marble, высоты, крутизны и стороны склона. Поэтому и за краем северные склоны зелёные, а южные бурые
 def feat(c,h,cell):
     h=nd.gaussian_filter(h,.7); gy,gx=np.gradient(h,cell); sl=np.hypot(gx,gy); L=lambda s:np.clip((h-nd.gaussian_filter(h,s))/400,-1.5,1.5); hh=np.clip(h,200,3900)/2000
     f=[c[...,0]/255,c[...,1]/255,c[...,2]/255,hh,np.clip(sl*3,0,1.4),np.clip(gx*3,-1,1),np.clip(gy*3,-1,1),L(3),L(12)]; f=np.stack([np.ones_like(h)]+f+[f[a]*f[b] for a in range(9) for b in range(a,9)]+[hh**3],-1); return f
-FA=feat(ca,R[0],640.); F=FA[i0:i0+w,i0:i0+w].reshape(-1,FA.shape[-1]); K=np.linalg.solve(F.T@F+np.eye(F.shape[1])*8,F.T@s2.reshape(-1,3)); lo,hi=np.percentile(s2,.5,(0,1)),np.percentile(s2,99.5,(0,1))
+FA=feat(ca,R[0],640.); F=FA[BX].reshape(-1,FA.shape[-1]); K=np.linalg.solve(F.T@F+np.eye(F.shape[1])*8,F.T@s2.reshape(-1,3)); lo,hi=np.percentile(s2,.5,(0,1)),np.percentile(s2,99.5,(0,1))
 def fit(f,c): o=np.clip(f@K,lo,hi); sn=np.clip((c.min(-1)-120)/70,0,1)[...,None]; wt=np.clip((40-c.sum(-1)/3)/14,0,1)[...,None]*np.clip((c[...,2]-c[...,0]+6)/10,0,1)[...,None]; o=o*(1-sn)+(205+c*.12)*sn; return o*(1-wt)+np.array([38,66,82])*wt # снег и вода берутся прямо из Blue Marble
-A=fit(FA,ca); B=fit(feat(cb,R[4],6400.),cb); d0=np.abs(A[i0:i0+w,i0:i0+w]-s2).mean((0,1)); print('ошибка подгонки',d0.round(1))
-res=np.zeros_like(A); m=np.zeros((NA,NA),'f4'); res[i0:i0+w,i0:i0+w]=s2-A[i0:i0+w,i0:i0+w]; m[i0:i0+w,i0:i0+w]=1; near=np.zeros_like(A); wt=np.zeros((NA,NA,1),'f4')
+A=fit(FA,ca); B=fit(feat(cb,R[4],6400.),cb); d0=np.abs(A[BX]-s2).mean((0,1)); print('ошибка подгонки',d0.round(1))
+res=np.zeros_like(A); m=np.zeros((NA,NA),'f4'); res[BX]=s2-A[BX]; m[BX]=1; near=np.zeros_like(A); wt=np.zeros((NA,NA,1),'f4')
 for sg,g in((8,1.),(28,.35),(80,.08)): q=nd.gaussian_filter(m,sg)[...,None]*g; near+=nd.gaussian_filter(res,(sg,sg,0))*g; wt+=q # остаток плавно растекается наружу
-d=nd.distance_transform_edt(m==0); A=A+near/np.maximum(wt,1e-6)*np.exp(-d/110)[...,None]; A[i0:i0+w,i0:i0+w]=s2
+d=nd.distance_transform_edt(m==0); A=A+near/np.maximum(wt,1e-6)*np.exp(-d/110)[...,None]; A[BX]=s2
 A=nd.gaussian_filter(A,(.7,.7,0)); B=nd.gaussian_filter(B,(.8,.8,0))
 N=NB; k=int(N*(1-SZ[0]/SZ[1])/2); n=N-2*k; a=np.array(Image.fromarray(A.clip(0,255).astype('u1')).resize((n,n),4)).astype('f4'); mm=np.zeros((N,N)); mm[k:N-k,k:N-k]=1; mm=nd.gaussian_filter(nd.binary_erosion(mm,iterations=4).astype('f4'),2)[...,None]; t=B.copy(); t[k:N-k,k:N-k]=a; B=B*(1-mm)+t*mm
 import os; os.makedirs(pub+'/far',exist_ok=True); tot=0

@@ -4,7 +4,7 @@
 
 **[Открыть карту](https://charvak.up.railway.app/)** · [In English](README.md)
 
-Что будет, если прорвёт Чарвакскую плотину? Это 3D-карта в браузере: настоящий рельеф, расчёт потока на 24 часа, перемотка времени и время прихода воды в 14 мест от плотины до Сырдарьи. Управление как в Google Earth.
+Что будет, если прорвёт Чарвакскую плотину? Это 3D-карта в браузере: настоящий рельеф, расчёт потока на 24 часа, перемотка времени и время прихода воды в 15 мест от плотины до Сырдарьи. Управление как в Google Earth.
 
 Это гипотетический сценарий по открытым данным, а не прогноз и не официальная карта рисков. Таблица по городам, методика и известные ошибки: [charvak.up.railway.app/model/](https://charvak.up.railway.app/model/)
 
@@ -13,7 +13,7 @@
     npm install
     npm run dev
 
-Обработанные данные (около 75 МБ) уже лежат в репозитории, скачивать ничего не нужно.
+Обработанные данные (около 95 МБ) уже лежат в репозитории, скачивать ничего не нужно.
 
 ## Публикация на Railway
 
@@ -27,7 +27,7 @@ Railway не сжимает `.bin` сам, поэтому эти файлы хр
 | Шаг | Что делает |
 | --- | --- |
 | `00_fetch.sh`, `overture.py` | скачивает Overture Maps и ESA WorldCover |
-| `01_dem.py` … `03_grid.py` | рельеф Copernicus GLO‑30, дно водохранилища, расчётная сетка 30 м |
+| `01_dem.py` … `03_grid.py` | рельеф Copernicus GLO‑30, дно Чарвака и Чардары, русло Сырдарьи, расчётная сетка 30 м |
 | `04_sources.py`, `swe.swift` | притоки и решатель уравнений мелкой воды на Metal |
 | `05_check.py` | пик расхода, времена прихода, карта глубин |
 | `06*`, `07_tiles.py` | мозаика Sentinel‑2 и тайлы |
@@ -46,4 +46,4 @@ Railway не сжимает `.bin` сам, поэтому эти файлы хр
 
 Исключение одно: у чужих данных и шрифта остаются свои условия. Copernicus DEM GLO‑30 (© DLR e.V. 2010–2014, © Airbus Defence and Space GmbH 2014–2018, предоставлено ЕС и ЕКА), Copernicus Sentinel‑2 (4 июля 2025), OpenStreetMap и Overture Maps (ODbL), ESA WorldCover 2021 (CC BY 4.0), ETOPO 2022 (NOAA NCEI), Blue Marble Next Generation (NASA Earth Observatory, через GIBS), Golos Text (OFL).
 
-by [@diyoreg](https://t.me/diyoreg) & Claude :) · [другие проекты](https://diyoreg.com/ru#work)
+by [@diyoreg](https://t.me/diyoreg) & Claude :)<br>[другие проекты](https://diyoreg.com/ru#work)

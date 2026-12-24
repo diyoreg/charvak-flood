@@ -63,15 +63,15 @@ func pipe(_ n:String)->MTLComputePipelineState{try! dev.makeComputePipelineState
 let pStep=pipe("step"),pSrc=pipe("source"),pStat=pipe("stat")
 func buf(_ n:Int)->MTLBuffer{let b=dev.makeBuffer(length:n,options:.storageModeShared)!;memset(b.contents(),0,n);return b}
 func load(_ n:String)->MTLBuffer{let d=try! Data(contentsOf:URL(fileURLWithPath:"\(work)/g\(Dn)_\(n).bin"));precondition(d.count==N*4,n);return d.withUnsafeBytes{dev.makeBuffer(bytes:$0.baseAddress!,length:d.count,options:.storageModeShared)!}}
-let bed=load("bed"),body=load("body"),ds=load("dams"),mn=load("mann"),h0b=load("h0")
+let bed=load("bed"),body=load("body"),ds=load("dams"),mn=load("mann"),h0b=load("h0"),h1b=load("h1") // h0 — Чарвак, h1 — Чардара
 var A=buf(N*16),B=buf(N*16);let mx=buf(N*16),dir=buf(N*8),tm=buf(tx*ty*8),list=buf(tx*ty*4)
-let fb=bed.contents().bindMemory(to:Float.self,capacity:N),fo=body.contents().bindMemory(to:Float.self,capacity:N),fh=h0b.contents().bindMemory(to:Float.self,capacity:N)
+let fb=bed.contents().bindMemory(to:Float.self,capacity:N),fo=body.contents().bindMemory(to:Float.self,capacity:N),fh=h0b.contents().bindMemory(to:Float.self,capacity:N),f1=h1b.contents().bindMemory(to:Float.self,capacity:N)
 let warmFile="\(work)/g\(Dn)_warm.bin"
 var warm=[Float](repeating:0,count:N*3)
 if mode=="flood"{let d=try Data(contentsOf:URL(fileURLWithPath:warmFile));_=warm.withUnsafeMutableBytes{d.copyBytes(to:$0)}}
 let mp=mx.contents().bindMemory(to:SIMD4<Float>.self,capacity:N)
 for b in [A,B]{let p=b.contents().bindMemory(to:SIMD4<Float>.self,capacity:N)
- for k in 0..<N{let z=max(fb[k],fo[k]);var s=SIMD4<Float>(0,0,0,z)
+ for k in 0..<N{let z=max(fb[k],fo[k]);var s=SIMD4<Float>(f1[k],0,0,z)
   if mode=="flood"{s.x=warm[k*3];s.y=warm[k*3+1];s.z=warm[k*3+2];if fh[k]>0{s.x=fh[k];s.y=0;s.z=0}}; p[k]=s;mp[k]=SIMD4(0,0,-1,0)}}
 if mode=="flood"{let p=A.contents().bindMemory(to:SIMD4<Float>.self,capacity:N);for k in 0..<N{fh[k]=p[k].x}} else {for k in 0..<N{fh[k]=0}}
 // притоки: файл sources.json [[i,j,Q],...] уже в ячейках сетки
@@ -118,10 +118,9 @@ while oi<outs.count{
  if t>=outs[oi]-1e-3{
   let q=A.contents().bindMemory(to:SIMD4<Float>.self,capacity:N)
   if mode=="flood"{
-   var hh=[Float16](repeating:0,count:N),vv=[UInt8](repeating:0,count:N)
-   for k in 0..<N{let s=q[k];if s.x>0.01{hh[k]=Float16(s.x);let v=(s.y*s.y+s.z*s.z).squareRoot()/s.x;vv[k]=UInt8(min(255,v*5))}}
+   var hh=[Float16](repeating:0,count:N)
+   for k in 0..<N{let s=q[k];if s.x>0.01{hh[k]=Float16(s.x)}}
    try hh.withUnsafeBytes{try Data($0).write(to:URL(fileURLWithPath:String(format:"%@/h_%04d.bin",outdir,oi)))}
-   try vv.withUnsafeBytes{try Data($0).write(to:URL(fileURLWithPath:String(format:"%@/v_%04d.bin",outdir,oi)))}
   }
   let (v,r)=volume();hydro.append([t,v,r]);
   if oi%15==0||oi==outs.count-1{print(String(format:"t=%6.2fч шаг=%d dt=%.2f плиток=%d Vобщ=%.3f Vвдхр=%.3f km3 vmax+c=%.0f | %.0f c, %.2f млрд яч/с",t/3600,steps,dt,n,v,r,sm,-wall.timeIntervalSinceNow,cells / -wall.timeIntervalSinceNow/1e9))}

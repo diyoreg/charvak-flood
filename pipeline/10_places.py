@@ -5,7 +5,7 @@ from pyproj import Transformer
 raw,work=sys.argv[1:3]; T=Transformer.from_crs(4326,32642,always_xy=True)
 m=json.load(open(work+'/g30.json')); ns,nc=m['ns'],m['nc']; mx=np.fromfile(work+'/f30/max.bin','<f4').reshape(nc,ns,4)
 b=np.load(work+'/bld_stat.npz')
-R=duckdb.connect().execute(f"select name,map_extract(common,'ru')[1],class,subtype,population,geometry from '{raw}/ovt/div.parquet' where subtype in('locality','neighborhood','macrohood')").fetchall()
+R=duckdb.connect().execute(f"select name,map_extract(common,'ru')[1],class,subtype,population,geometry from (select * from '{raw}/ovt/div.parquet' union by name select * from '{raw}/ovt/div_w.parquet' where id not in (select id from '{raw}/ovt/div.parquet')) where subtype in('locality','neighborhood','macrohood')").fetchall()
 out=[]
 for n,ru,cl,st,pop,g in R:
     p=shapely.from_wkb(bytes(g)); x,y=T.transform(p.x,p.y); s,c=xy2sc(x,y); i,j=int((s-S0)/30),int((c-C0)/30); rad=2200 if cl in('city','town') else 1000; r=rad//30
@@ -26,6 +26,13 @@ for i in range(int((s0-S0)/30),int((1500-S0)/30),-step):
     t=np.percentile(col[col<1e8],1); j=np.nonzero((col<=t+240).any(1))[0]; cj=np.median(j)
     path.append((S0+i*30,C0+cj*30,t))
 A=np.array(path); A[:,1]=nd.gaussian_filter1d(nd.median_filter(A[:,1],9,mode='nearest'),3,mode='nearest'); A[:,2]=np.maximum.accumulate(nd.gaussian_filter1d(A[:,2],1.5,mode='nearest'))
-X,Y=sc2xy(A[:,0],A[:,1]); 
-json.dump([[round(float(x)),round(float(y)),int(t)] for x,y,t in zip(X,Y,A[:,2])],open(sys.argv[3]+'/front.json','w'),separators=(',',':'))
-print('фронт',len(A),[(round(float(t)/3600,2),round((s0-s)/1000)) for s,c,t in A[::24]])
+X,Y=sc2xy(A[:,0],A[:,1]); T_=A[:,2]
+# дальше фронт идёт вниз по Сырдарье и выходит в Чардару
+q=np.load(work+'/river.npz'); p=q['p'].astype('f8'); rx,ry=XW+(q['j0']+nd.gaussian_filter1d(p[:,1],130)+.5)*20,Y1-(q['i0']+nd.gaussian_filter1d(p[:,0],130)+.5)*20
+k=np.argmin(np.hypot(rx-X[-1],ry-Y[-1])); rx,ry=np.r_[rx[k+60::35],np.linspace(rx[-1],424000,24)[1:]],np.r_[ry[k+60::35],np.linspace(ry[-1],4556500,24)[1:]]
+h1=np.memmap(work+'/g30_h1.bin','<f4','r',shape=(nc,ns)); mud=np.load(work+'/mud.npy'); tt=[]
+for x,y in zip(rx,ry):
+    s,c=xy2sc(x,y); i,j=int((s-S0)/30),int((c-C0)/30); w=(slice(max(0,j-50),j+51),slice(max(0,i-50),i+51)); o=ok[w]&(h1[w]<=.02); u=mud[max(0,j//4-12):max(0,j//4+13),max(0,i//4-12):max(0,i//4+13)]; tt.append(np.percentile(ar[w][o],20) if o.sum()>2000 else u.min() if u.size else np.nan)
+tt=np.array(tt); g=np.isfinite(tt); rx,ry,tt=rx[g],ry[g],tt[g]; tt=np.maximum.accumulate(np.maximum(nd.gaussian_filter1d(tt,1.5,mode='nearest'),T_[-1])); z=tt<86400; X,Y,T_=np.r_[X,rx[z]],np.r_[Y,ry[z]],np.r_[T_,tt[z]] # в озере фронт — край мутной воды
+json.dump([[round(float(x)),round(float(y)),int(t)] for x,y,t in zip(X,Y,T_)],open(sys.argv[3]+'/front.json','w'),separators=(',',':'))
+print('фронт',len(X),[(round(float(t)/3600,2),round(x),round(y)) for x,y,t in list(zip(X,Y,T_))[::16]])
