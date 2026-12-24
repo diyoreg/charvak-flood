@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { HALF } from './geo.js';
 import { run } from './pool.js';
 import { BLD_VS, BLD_FS } from './shaders.js';
-import { ROOT } from './i18n.js';
+import { data } from './data.js';
 
 const TS = 2560;
 export class Buildings {
@@ -21,7 +21,7 @@ export class Buildings {
   async load(o) {
     this.busy++;
     try {
-      const r = await run('bld', { url: ROOT + `data/bld/${o.x}_${o.y}.bin` }), g = new THREE.BufferGeometry();
+      const r = await run('bld', { url: data(`bld/${o.x}_${o.y}.bin`) }), g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(r.pos, 3)); g.setAttribute('aAtt', new THREE.BufferAttribute(r.att, 4, true)); g.setAttribute('aCol', new THREE.BufferAttribute(r.col, 1)); g.setIndex(new THREE.BufferAttribute(r.idx, 1));
       const ox = -HALF + o.x * TS, oz = -HALF + o.y * TS; o.box = new THREE.Box3(new THREE.Vector3(ox - 50, r.z0 - 40, oz - 50), new THREE.Vector3(ox + TS + 50, r.z0 + 400, oz + TS + 50));
       const m = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: BLD_VS, fragmentShader: BLD_FS, side: THREE.DoubleSide, uniforms: { ...this.u, uOrg: { value: new THREE.Vector3(ox, r.z0, oz) }, uNear: { value: this.q.bldDist }, uBorn: { value: 0 }, uI: { value: null }, uITile: { value: new THREE.Vector4() } } });

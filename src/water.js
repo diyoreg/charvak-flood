@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { water as W } from './pool.js';
 import { CX, CY, clamp } from './geo.js';
-import { ROOT } from './i18n.js';
+import { data } from './data.js';
 
 const half = THREE.DataUtils.fromHalfFloat;
 // Кадры расчёта подгружаются по мере надобности: два соседних лежат в видеопамяти, между ними — интерполяция.
@@ -18,7 +18,7 @@ export class Water {
     this.Qm = Math.max(...meta.Q);
   }
   async init() {
-    const m = this.m, r = await W.call('water', { url: ROOT + 'data/water/', meta: m, keep: this.q.chunks });
+    const m = this.m, r = await W.call('water', { url: data('water/'), meta: m, keep: this.q.chunks });
     const t = new THREE.DataTexture(r.arr, m.ans, m.anc, THREE.RedFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; this.u.uArr.value = t; this.arr = r.raw;
     const f = new THREE.DataTexture(r.flow, m.ns, m.nc, THREE.RGBAFormat, THREE.UnsignedByteType); f.minFilter = f.magFilter = THREE.LinearFilter; f.needsUpdate = true; this.u.uFlow.value = f; this.flow = r.flow;
     const k = new THREE.DataTexture(r.peak, m.ns, m.nc, THREE.RGBAFormat, THREE.HalfFloatType); k.minFilter = k.magFilter = THREE.LinearFilter; k.needsUpdate = true; this.u.uPeak.value = k;

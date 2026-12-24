@@ -1,9 +1,21 @@
 <!doctype html>
-<html lang="{{LANG}}" data-root="{{ROOT}}">
+<html lang="{{LANG}}" data-root="{{ROOT}}" data-v="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 {{HEAD}}
+<script>
+// Ошибка «404» из минуты выкладки может осесть в кэше браузера. Код и стили перекачиваем все сразу и перезагружаемся, картинки меняем на месте.
+let healing = 0; const anew = (u) => fetch(u, { cache: 'reload' }).catch(() => { });
+function again(extra) {
+  if (healing++) return; let n = 0; try { const [k, t] = JSON.parse(sessionStorage.again || '[0,0]'); n = Date.now() - t < 6e5 ? k : 0; sessionStorage.again = JSON.stringify([n + 1, Date.now()]); } catch { n = 9; }
+  if (n < 8) setTimeout(() => Promise.all([...document.querySelectorAll('script[src],link[rel=stylesheet]')].map((t) => t.src || t.href).concat(extra || []).map(anew)).then(() => location.reload()), 500 + n * 1000);
+}
+addEventListener('error', (e) => {
+  const t = e.target, u = t.src || t.href; if (/\/assets\//.test(u)) return again();
+  if (t.tagName === 'IMG' && (t.n = (t.n || 0) + 1) < 6) setTimeout(() => anew(u).then(() => { if (t.src === u) { t.removeAttribute('src'); t.src = u; } }), 700 * t.n);
+}, true);
+</script>
 <meta name="theme-color" content="#0f0f0f">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="preload" href="./fonts/golos-cyrillic-500.woff2" as="font" type="font/woff2" crossorigin>

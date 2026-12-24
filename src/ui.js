@@ -1,5 +1,6 @@
 import { clamp } from './geo.js';
-import { T, f, num, num2, hm, words, ROOT } from './i18n.js';
+import { T, f, num, num2, hm, words } from './i18n.js';
+import { data } from './data.js';
 
 const $ = (id) => document.getElementById(id);
 const SPEEDS = [1, 60, 300, 900], GFX = ['auto', 'low', 'mid', 'high'];
@@ -47,7 +48,7 @@ export class UI {
     const q = W.at(W.m.Q, t), v = W.at(W.m.V, t), a = Math.max(0, W.at(W.m.area, t) - W.m.area[0]); $('s-q').textContent = q >= 1e4 ? f(T.flowK, { k: num(Math.round(q / 1e3)), n: num(Math.round(q / 1e3) * 1e3) }) : f(T.flow, { n: num(Math.round(q / 100) * 100) }); $('s-v').textContent = f(T.km3, { v: num2(v) }); $('s-a').textContent = f(T.km2, { v: num(Math.round(a)) });
     let cur = -1; this.pl.forEach((o, i) => { const w = t >= o.arr; if (w) cur = i; o.el.classList.toggle('wet', w); }); this.pl.forEach((o, i) => o.el.classList.toggle('cur', i === cur)); if (cur !== this.cur) { this.cur = cur; if (cur >= 0 && A.playing) this.pl[cur].el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     const nx = this.pl[cur + 1], c = this.pl[cur], tf = W.m.breach.tf; let H, S; if (t < 1) { H = T.intact; S = T.press; } else if (c && t - c.arr < 700) { H = c.full; S = c.pct < 8 ? T.canals : f(T.entered, { d: num(c.depth), v: Math.round(c.speed * 3.6) }); } else if (t < tf) { H = T.eroding; S = nx ? f(T.nextIn, { n: nx.name, t: words(nx.arr - t) }) : ''; } else if (nx) { H = f(T.wave, { n: nx.full }); S = f(T.waveIn, { t: words(nx.arr - t) }); } else if (t < A.lakeAt) { H = f(T.wave, { n: T.lake }); S = f(T.waveIn, { t: words(A.lakeAt - t) }); } else { H = T.end; S = f(T.endSub, { a: num(Math.round(a)) }); }
-    $('n-t').textContent = H; $('n-s').textContent = A.wait ? T.loadFlow : S; const im = `data/thumb/${(c && t - c.arr < 700 ? c : t < tf ? this.pl[0] : nx || c).id}.webp`; if (!$('n-img').src.endsWith(im)) $('n-img').src = ROOT + im;
+    $('n-t').textContent = H; $('n-s').textContent = A.wait ? T.loadFlow : S; const im = data(`thumb/${(c && t - c.arr < 700 ? c : t < tf ? this.pl[0] : nx || c).id}.webp`); if ($('n-img').src !== im) $('n-img').src = im;
   }
   probe(o, x, y) { const e = $('probe'); if (!o) { e.hidden = true; return; } e.hidden = false; e.style.left = clamp(x, 100, innerWidth - 100) + 'px'; e.style.top = Math.max(100, y) + 'px'; const h = `<b>${o.title}</b>${o.lines.map((l) => `<span>${l}</span>`).join('')}`; if (e._h !== h) { e._h = h; e.innerHTML = h; } }
   progress(k, t) { $('load-b').style.width = k * 100 + '%'; if (t) $('load-t').textContent = t; }

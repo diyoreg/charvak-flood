@@ -21,8 +21,10 @@ const unzip = async (b) => {
   if (typeof DecompressionStream === 'undefined') return (await import('three/examples/jsm/libs/fflate.module.js')).gunzipSync(b);
   return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 };
+// «404» времён выкладки мог осесть в кэше браузера, поэтому повторяем мимо него, а страница тем временем проверит, не вышла ли новая версия
+const ask = async (u, n) => { const r = await fetch(u, n ? { cache: 'reload' } : undefined); if (r.ok) return r; postMessage({ bad: u }); throw new Error(u + ' ' + r.status); };
 const get = async (u, n = 0) => {
-  try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await unzip(new Uint8Array(await r.arrayBuffer())); }
+  try { const r = await ask(u, n); return await unzip(new Uint8Array(await r.arrayBuffer())); }
   catch (e) { if (n > 3) throw e; await new Promise((r) => setTimeout(r, 400 * 2 ** n)); return get(u, n + 1); }
 };
 
@@ -105,7 +107,7 @@ function buildings(b) {
 const api = {
   async dem({ url, cell }) { const d = dem(await get(url)), nrm = normals(d.h, cell); return [{ ...d, nrm }, [d.h.buffer, nrm.buffer]]; },
   async img({ url, green }) {
-    const r = await fetch(url); if (!r.ok) throw new Error(url);
+    const r = await ask(url).catch(() => ask(url, 1));
     const bmp = await createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
     let g = null;
     if (green && typeof OffscreenCanvas !== 'undefined') {

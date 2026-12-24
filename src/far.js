@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { HALF, WEST, clamp } from './geo.js';
 import { run } from './pool.js';
 import { FAR_VS, FAR_FS } from './shaders.js';
-import { ROOT } from './i18n.js';
+import { data } from './data.js';
 
 const NA = 1024, NB = 512, SA = 655360, SB = 3276800;
 // Земля вокруг карты до самого горизонта: грубый рельеф и плавные цвета. Одна сетка, шаг растёт к краям.
@@ -26,7 +26,7 @@ export class Far {
     });
   }
   async get(n, size, step, N) {
-    const [h, { bmp }] = await Promise.all([run('far', { url: ROOT + `data/far/${n}.bin`, n: N, step, cell: size / N }), run('img', { url: ROOT + `data/far/${n}.webp` })]);
+    const [h, { bmp }] = await Promise.all([run('far', { url: data(`far/${n}.bin`), n: N, step, cell: size / N }), run('img', { url: data(`far/${n}.webp`) })]);
     const H = new THREE.DataTexture(h.tex, N, N, THREE.RGBAFormat, THREE.HalfFloatType), C = new THREE.Texture(bmp); C.flipY = false; C.generateMipmaps = false; C.colorSpace = THREE.NoColorSpace;
     for (const t of [H, C]) { t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; } return { h: h.h, H, C, S: size, N, q: step };
   }

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { SIZE, HALF, WEST, clamp, lerp, edgeOf } from './geo.js';
 import { run } from './pool.js';
 import { TERRAIN_VS, TERRAIN_FS } from './shaders.js';
-import { ROOT } from './i18n.js';
+import { data } from './data.js';
 
 const key = (l, x, y) => l * 1e6 + y * 1000 + x;
 
@@ -34,7 +34,7 @@ export class Terrain {
   }
   async load(t) {
     t.state = 1; this.busy++; const f = `${t.l}/${t.x}_${t.y}`, size = SIZE / 2 ** t.l;
-    try { const [d, i] = await Promise.all([run('dem', { url: ROOT + `data/dem/${f}.bin`, cell: size / 256 }), run('img', { url: ROOT + `data/img/${f}.webp`, green: t.l === 5 && this.q.trees > 0 })]); this.done.push([t, d, i]); }
+    try { const [d, i] = await Promise.all([run('dem', { url: data(`dem/${f}.bin`), cell: size / 256 }), run('img', { url: data(`img/${f}.webp`), green: t.l === 5 && this.q.trees > 0 })]); this.done.push([t, d, i]); }
     catch { t.state = 0; t.next = performance.now() + Math.min(12000, 1200 * 2 ** t.fail++); this.queue.push(t); }
     this.busy--;
   }
