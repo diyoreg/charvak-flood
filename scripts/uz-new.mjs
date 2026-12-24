@@ -7,7 +7,7 @@ const conv = (s) => s.replace(/sh|ch|[og]‘/gi, (m) => { const c = PAIR[m.toLow
 export const toNew = (s) => { let o = '', i = 0; for (const m of s.matchAll(SAFE)) { o += conv(s.slice(i, m.index)) + m[0]; i = m.index + m[0].length; } return o + conv(s.slice(i)); };
 
 if (process.argv[1]?.endsWith('uz-new.mjs')) {
-  const d = JSON.parse(fs.readFileSync('i18n/uz.json', 'utf8')), fixed = { lang: 'uz-Latn-x-2026', hreflang: 'uz-Latn-UZ', path: 'uz-new/', code: 'ÖZ', own: 'Özbekça', note: 'yangi alifbo', portfolio: d.portfolio };
+  const d = JSON.parse(fs.readFileSync('i18n/uz.json', 'utf8')), fixed = { lang: 'uz-Latn-x-2026', hreflang: 'uz-Latn-UZ', path: 'uz-new/', code: 'ÖZ', own: 'Özbekça', portfolio: d.portfolio };
   const walk = (v) => (typeof v === 'string' ? toNew(v) : Array.isArray(v) ? v.map(walk) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])));
   const out = { ...fixed, ...Object.fromEntries(Object.entries(d).filter(([k]) => !(k in fixed)).map(([k, v]) => [k, walk(v)])) };
   fs.writeFileSync('i18n/uz-new.json', JSON.stringify(out, null, 2) + '\n');
