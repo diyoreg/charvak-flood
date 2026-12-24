@@ -15,7 +15,7 @@ vec3 haze(vec3 col,vec3 w){
   return mix(col,hc,f*.94);
 }
 // Земля вокруг карты: грубый рельеф и цвет двух масштабов, по краю карты к ним плавно переходит подробная земля
-uniform sampler2D uFHa,uFHb,uFCa,uFCb; uniform float uFarK;
+uniform sampler2D uFHe,uFCe; uniform float uFarK,uFarS;
 float edgeOf(vec2 p){ return max(smoothstep(74420.,81320.,max(p.x,abs(p.y))),smoothstep(78920.,81320.,-p.x)); }
 float edgeSoft(vec2 p){ return max(edgeOf(p),smoothstep(73920.,81020.,-p.x)); } // цвет и вода уходят мягче рельефа
 vec3 horizon(vec3 r){ return mix(skyColor(normalize(vec3(r.x,.03,r.z))),vec3(.50,.63,.80),.35); }
@@ -56,7 +56,7 @@ void main(){
   vec3 w=(modelMatrix*vec4(position.x,0.,position.z,1.)).xyz; vec2 uv=(w.xz-uTile.xy)*uTile.z;
   float g=uBase+texture(uH,(uv*256.+.5)/257.).r;
   if(uFade<1.) g=mix(uBase2+texture(uH2,((w.xz-uTile2.xy)*uTile2.z*256.+.5)/257.).r,g,uFade);
-  float ed=edgeOf(w.xz)*uFarK; if(ed>0.) g=mix(g,texture(uFHa,w.xz/655360.+.5).x,ed);
+  float ed=edgeOf(w.xz)*uFarK; if(ed>0.) g=mix(g,texture(uFHe,w.xz/uFarS+.5).x,ed);
   vec2 su=damSU(w.xz); float cut; g=damGround(g,su,cut);
   float wl,age; vec4 fl; float d=waterDepth(w.xz,sc(w.xz),g,su,wl,age,fl);
   float near=1.-smoothstep(5000.,11000.,distance(w.xz,uCam.xz));
@@ -80,7 +80,7 @@ void main(){
   vec3 im=texture(uI,(p-uITile.xy)*uITile.z).rgb; vec2 nn=texture(uN,hu).rg*2.-1.;
   // новый тайл проступает поверх прежнего, а не выскакивает
   if(uFade<1.){ vec2 u2=(p-uTile2.xy)*uTile2.z; im=mix(textureLod(uI2,u2,0.).rgb,im,uFade); nn=mix(textureLod(uN2,(u2*256.+.5)/257.,0.).rg*2.-1.,nn,uFade); }
-  float ed=edgeSoft(p),ek=edgeOf(p)*uFarK; if(ed*uFarK>0.){ vec2 u=p/655360.+.5; vec4 fh=textureLod(uFHa,u,0.); g=mix(g,fh.x,ek); im=mix(im,textureLod(uFCa,u,0.).rgb,ed*uFarK); nn=mix(nn,fh.yz,ek); }
+  float ed=edgeSoft(p),ek=edgeOf(p)*uFarK; if(ed*uFarK>0.){ vec2 u=p/uFarS+.5; vec4 fh=textureLod(uFHe,u,0.); g=mix(g,fh.x,ek); im=mix(im,textureLod(uFCe,u,0.).rgb,ed*uFarK); nn=mix(nn,fh.yz,ek); }
   vec3 alb=lin(im); vec3 N=vec3(nn.x,sqrt(max(0.,1.-dot(nn,nn))),nn.y);
   float dam=step(.05,g-g0);
   ${q > 0 ? `float gr=texture(uGrain,p/61.).r*.55+texture(uGrain,p/13.).r*.45; float gf=exp(-dist/2600.); float grn=smoothstep(.0,.05,alb.g-max(alb.r,alb.b)*1.02); float can=texture(uGrain,p/27.+vec2(.3,.1)).r; alb*=1.+((gr-.5)*1.3+grn*(can-.52)*2.6)*gf;` : 'float gr=.5,gf=0.;'}
@@ -124,7 +124,8 @@ void main(){
 }`;
 // Дальняя земля
 const FAR = /* glsl */`
-float farMix(vec2 p){ return smoothstep(.43,.485,max(abs(p.x),abs(p.y))/655360.); }
+uniform sampler2D uFHa,uFHb,uFCa,uFCb; uniform float uFarA;
+float farMix(vec2 p){ return mix(1.,smoothstep(.43,.485,max(abs(p.x),abs(p.y))/655360.),uFarA); }
 vec4 farH(vec2 p){ float k=farMix(p); vec4 b=textureLod(uFHb,p/3276800.+.5,0.); return k<1.?mix(textureLod(uFHa,p/655360.+.5,0.),b,k):b; }
 vec3 farC(vec2 p){ float k=farMix(p); vec3 b=textureLod(uFCb,p/3276800.+.5,0.).rgb; return k<1.?mix(textureLod(uFCa,p/655360.+.5,0.).rgb,b,k):b; }`;
 export const FAR_VS = /* glsl */`
