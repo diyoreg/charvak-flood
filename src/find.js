@@ -21,7 +21,7 @@ export class Find {
   }
   // список не должен уходить под клавиатуру телефона
   fit() { if (this.on) $('found').style.maxHeight = Math.max(120, Math.min((window.visualViewport?.height || innerHeight) - $('found').offsetTop - 8, innerWidth > 820 ? innerHeight - 200 : 560)) + 'px'; }
-  async open() { this.on = true; $('hint').hidden = true; this.draw(); if (this.keys || this.busy) return; this.busy = true; const l = this.index(); await this.city.need(); for (this.keys = await l; !this.keys; this.keys = await this.index()) await wait(3000); this.busy = false; this.build(); this.draw(); }
+  async open() { this.on = true; $('hint').hidden = true; this.app.ui?.chase(false); this.draw(); if (this.keys || this.busy) return; this.busy = true; const l = this.index(); await this.city.need(); for (this.keys = await l; !this.keys; this.keys = await this.index()) await wait(3000); this.busy = false; this.build(); this.draw(); }
   index() { return run('names', { urls: ['ru', 'en', 'uz'].map((l) => data(`city/${l}.bin`)) }).then(([k, r]) => { for (const o of this.extra) { const s = key([o.key]); k.push(s); r.push(soft(s)); } this.rough = r; return k; }).catch(() => null); }
   close() { this.on = false; $('found').hidden = true; $('q').setAttribute('aria-expanded', 'false'); }
   // что стоит за каждым названием; улицы с одинаковым именем, но в разных частях города — разные строки

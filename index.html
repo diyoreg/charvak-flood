@@ -64,6 +64,7 @@ addEventListener('error', (e) => {
 <section id="player" class="card" aria-label="{{time}}">
   <div id="bar" role="slider" tabindex="0" aria-label="{{after}}" aria-valuemin="0" aria-valuemax="86400"><canvas id="hydro"></canvas><div class="rail"><i id="fill"></i></div><div id="marks"></div><b id="knob"></b><div id="tip"></div></div>
   <button id="hint" hidden>{{hint}}</button>
+  <button id="chase" hidden><svg viewBox="0 0 24 24"><path d="M3 9.500c2.200 0 2.200-2 4.500-2s2.300 2 4.500 2 2.200-2 4.500-2 2.300 2 4.500 2v2.200c-2.900 0-3-2-4.500-2s-1.700 2-4.500 2-3-2-4.500-2-1.700 2-4.500 2zm0 5c2.200 0 2.200-2 4.500-2s2.300 2 4.500 2 2.200-2 4.500-2 2.300 2 4.500 2v2.200c-2.900 0-3-2-4.500-2s-1.700 2-4.500 2-3-2-4.500-2-1.700 2-4.500 2z"/></svg>{{FOLLOW}}</button>
   <div class="ctl">
     <button id="now" class="now" aria-label="{{list}}" aria-expanded="false" aria-controls="panel"><img id="n-img" src="./data/thumb/charvak.webp" alt="" width="52" height="52"><span><strong id="n-t">{{INTACT}}</strong><em id="n-s">{{PRESS}}</em></span><svg class="up" viewBox="0 0 24 24"><path d="M12 8.300 5.300 15l1.400 1.400 5.300-5.300 5.300 5.300 1.400-1.400z"/></svg></button>
     <div class="mid">
