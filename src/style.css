@@ -76,7 +76,7 @@ dialog h2{font-size:26px;font-weight:700;margin-bottom:12px}dialog h3{font-size:
 .mid{gap:4px}.end{grid-column:1/-1;justify-content:space-between}#clock{font-size:17px}.now img{width:44px;height:44px}#play{width:46px;height:46px}.mid button{width:36px;height:36px}#speed button{padding:0 10px}#labels div{font-size:12px}#labels .big{font-size:15px}dialog{padding:22px 20px}}
 @media(max-width:400px){#speed button{padding:0 7px;font-size:12px}.mid{gap:0}.ctl{column-gap:8px}.now{gap:6px}.now em:lang(uz-Cyrl){font-size:11.5px;letter-spacing:-.01em}.now img{width:36px;height:36px}.now .up{width:16px;height:16px}}
 @media(max-width:380px){#key{gap:7px;padding:0 10px;font-size:11px}#key span::before{width:8px;margin-right:4px}.now{padding-left:10px}.now img{display:none}}
-@media(max-width:340px){#key{white-space:normal;max-width:calc(100vw - 68px);line-height:1.15;gap:10px}}
+@media(max-width:340px){#key{white-space:normal;max-width:calc(100vw - 68px);line-height:1.15;gap:10px}#speed button{padding:0 5px;font-size:11px}.end{gap:6px}}
 @media(max-height:620px) and (min-width:821px){#live{display:none}.cover{width:72px;height:72px}}
 @media(max-height:470px){#map .grp{display:none}}
 @media(max-height:400px){#map{display:grid;grid-template-columns:44px 44px}#key{right:calc(var(--gap) + 104px)}}
