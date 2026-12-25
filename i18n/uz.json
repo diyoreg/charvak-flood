@@ -10,6 +10,7 @@
     "time": "Vaqtni boshqarish", "after": "O‘pirilishdan keyingi vaqt", "list": "Shaharlar ro‘yxatini ochish", "hint": "Barcha shaharlarni ko‘rish uchun bosing", "back": "10 daqiqa orqaga", "fwd": "10 daqiqa oldinga", "speed": "Vaqt tezligi", "close": "Yopish",
     "gfx": "Grafika", "gfxLabel": "Grafika sifati", "controls": "Boshqaruv",
     "keys": [["Xaritani surish", "chap tugma"], ["Og‘dirish va burish", "o‘ng tugma yoki Ctrl"], ["Yaqinlashtirish", "g‘ildirak, ikki marta bosish"], ["Pauza", "probel"], ["±10 daqiqa", "← →"], ["Qidiruv", "F"], ["Toshkent ko‘chalari", "S"], ["Panellarni yashirish", "H"]],
+    "touch": [["Xaritani surish", "bitta barmoq bilan"], ["Yaqinlashtirish", "ikki barmoqni yoyib"], ["Burish", "ikki barmoqni aylantirib"], ["Og‘dirish", "ikki barmoqni tepa-pastga surib"], ["Joy haqida ma’lumot", "xaritaga bosib"]],
     "more": "Barcha shaharlar: vaqt va chuqurlik", "other": "boshqa loyihalar"
   },
   "ui": {

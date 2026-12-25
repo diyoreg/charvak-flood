@@ -42,7 +42,7 @@ export class Controls {
   pinch() {
     const [a, b] = [...this.ptr.values()], P = this.pp; if (!P) return this.start(); const d = Math.hypot(a.x - b.x, a.y - b.y), an = Math.atan2(b.y - a.y, b.x - a.x), x = (a.x + b.x) / 2, y = (a.y + b.y) / 2;
     if (!P.mode) { const da = Math.abs(Math.atan2(Math.sin(an - P.a0), Math.cos(an - P.a0))); if (Math.abs(d - P.d0) > 14 || da > 0.12) P.mode = 1; else if (Math.abs(y - P.y0) > 12) P.mode = 2; }
-    this.onuser('orbit'); if (P.mode === 2) { this.g.tilt = clamp(this.g.tilt - (y - P.y) * 0.006, 0, 1.5); this.p.tilt = this.g.tilt; } else if (P.mode === 1) { this.g.d = this.p.d = clamp(this.p.d * (P.d / d), this.min, this.max); const r = Math.atan2(Math.sin(an - P.a), Math.cos(an - P.a)); this.g.az = this.p.az = this.p.az - r; this.apply(); this.pan(x, y); this.vel = [0, 0]; }
+    this.onuser('orbit'); if (P.mode === 2) { this.g.tilt = clamp(this.g.tilt - (y - P.y) * 0.006, 0, 1.5); this.p.tilt = this.g.tilt; } else if (P.mode === 1) { this.g.d = this.p.d = clamp(this.p.d * (P.d / d), this.min, this.max); const r = Math.atan2(Math.sin(an - P.a), Math.cos(an - P.a)); this.g.az = this.p.az = this.p.az - r; this.apply(); if (!this.follow) this.pan(x, y); this.vel = [0, 0]; }
     P.d = d; P.a = an; P.x = x; P.y = y;
   }
   to(o, dur = 1.8) { this.vel = [0, 0]; const a = { ...this.p }, b = { ...this.p, ...o }; this.fence(b); if (o.y === undefined) b.y = this.ground(b.x, b.z); let da = b.az - a.az; da = Math.atan2(Math.sin(da), Math.cos(da)); b.az = a.az + da; const L = Math.hypot(b.x - a.x, b.z - a.z); this.fly = { a, b, t: 0, dur: dur + Math.min(2.2, L / 45000), hop: Math.max(0, Math.log((L * 0.75) / Math.max(a.d, b.d))) }; }

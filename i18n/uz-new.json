@@ -81,6 +81,28 @@
         "H"
       ]
     ],
+    "touch": [
+      [
+        "Xaritani suriş",
+        "bitta barmoq bilan"
+      ],
+      [
+        "Yaqinlaştiriş",
+        "ikki barmoqni yoyib"
+      ],
+      [
+        "Buriş",
+        "ikki barmoqni aylantirib"
+      ],
+      [
+        "Oğdiriş",
+        "ikki barmoqni tepa-pastga surib"
+      ],
+      [
+        "Joy haqida ma’lumot",
+        "xaritaga bosib"
+      ]
+    ],
     "more": "Barça şaharlar: vaqt va çuqurlik",
     "other": "boşqa loyihalar"
   },

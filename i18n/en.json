@@ -10,6 +10,7 @@
     "time": "Time controls", "after": "Time since the breach", "list": "Open the list of towns", "hint": "Tap to see all the towns", "back": "Back 10 minutes", "fwd": "Forward 10 minutes", "speed": "Playback speed", "close": "Close",
     "gfx": "Graphics", "gfxLabel": "Graphics quality", "controls": "Controls",
     "keys": [["Move the map", "left button"], ["Tilt and rotate", "right button or Ctrl"], ["Zoom in", "wheel, double click"], ["Pause", "space"], ["±10 minutes", "← →"], ["Search", "F"], ["Tashkent streets", "S"], ["Hide panels", "H"]],
+    "touch": [["Move the map", "one finger"], ["Zoom in", "spread two fingers"], ["Rotate", "twist two fingers"], ["Tilt", "two fingers up or down"], ["Check a place", "tap the map"]],
     "more": "Arrival times and depths for every town", "other": "other projects"
   },
   "ui": {

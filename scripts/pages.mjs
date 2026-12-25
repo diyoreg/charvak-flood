@@ -56,12 +56,14 @@ function ld(D, all, page) {
 
 const track = (D, p) => { const [n, s] = D.places[p.id]; return `<li><button class="tr" title="${esc(fill(D.ui.arriveIn, { t: words(D, p.arr) }))}"><span class="th"><img src="./data/thumb/${p.id}.webp" alt="" width="44" height="44" loading="lazy"><span class="eq"><i></i><i></i><i></i></span></span><span><strong>${esc(n)}</strong><em>${esc(p.pct < 8 ? D.ui.dry : fill(D.ui.depthTo, { d: num(D, deep(p.depth)), s }))}</em></span><time>${hm(p.arr)}</time></button></li>`; };
 
+const pairs = (l) => l.map(([a, b]) => `<span>${esc(a)}</span><b>${esc(b)}</b>`).join('');
+
 // Главная: подставляет тексты в шаблон index.html
 export function main(lang, html) {
   const all = dict(), D = all[lang], P = places(), up = D.path ? '../' : './', A = D.about, h = D.html;
   const v = { ...Object.fromEntries(Object.entries(h).filter(([, x]) => typeof x === 'string').map(([k, x]) => [k, esc(x)])), LANG: D.lang, ROOT: up, HEAD: head(D, all, ''), CODE: D.code, TITLE: esc(D.title), BY: by(D),
     LANGS: Object.values(all).map((a) => `<a href="${up === './' ? './' + a.path : '../' + a.path}" lang="${a.lang}" hreflang="${hl(a)}"${a === D ? ' aria-current="page"' : ''}>${a.own}</a>`).join(''),
-    TRACKS: P.map((p) => track(D, p)).join(''), KEYS: h.keys.map(([a, b]) => `<span>${esc(a)}</span><b>${esc(b)}</b>`).join(''), V0: fill(D.ui.km3, { v: num(D, 2) }), A0: fill(D.ui.km2, { v: 0 }), Q0: fill(D.ui.flow, { n: 0 }),
+    TRACKS: P.map((p) => track(D, p)).join(''), KEYS: pairs(h.keys), TOUCH: pairs(h.touch), V0: fill(D.ui.km3, { v: num(D, 2) }), A0: fill(D.ui.km2, { v: 0 }), Q0: fill(D.ui.flow, { n: 0 }),
     FOLLOW: esc(D.ui.follow), PLAY: esc(D.ui.play), INTACT: esc(D.ui.intact), PRESS: esc(D.ui.press), LOADLAND: esc(D.ui.loadLand), A_H: esc(A.h), A_INTRO: esc(A.intro), A_HOWH: esc(A.howH), A_HOW: A.how.map((t) => `<p>${esc(t)}</p>`).join('\n'), A_LIMITSH: esc(A.limitsH), A_LIMITS: esc(A.limits), A_DATAH: esc(A.dataH), A_DATA: esc(A.data),
     I18N: json({ ui: D.ui, places: D.places, labels: D.labels, numbers: D.numbers }) };
   const out = html.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (v[k] === undefined) throw new Error(`нет строки ${k} для ${lang}`); return v[k]; });
