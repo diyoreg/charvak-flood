@@ -1,8 +1,8 @@
 # Charvak Dam Break
 
-[![The breach seen from above the Chirchik valley](public/cover.jpg)](https://charvak.up.railway.app/en/)
+[![The breach seen from above the Chirchik valley](public/cover.jpg)](https://charvak.diyoreg.com/en/)
 
-**[Open the map](https://charvak.up.railway.app/en/)** · [На русском](README.ru.md) · [O‘zbekcha](https://charvak.up.railway.app/uz/) · [Özbekça](https://charvak.up.railway.app/uz-new/) · [Ўзбекча](https://charvak.up.railway.app/uz-cyrl/)
+**[Open the map](https://charvak.diyoreg.com/en/)** · [На русском](README.ru.md) · [O‘zbekcha](https://charvak.diyoreg.com/uz/) · [Özbekça](https://charvak.diyoreg.com/uz-new/) · [Ўзбекча](https://charvak.diyoreg.com/uz-cyrl/)
 
 What would happen if the Charvak dam in Uzbekistan failed? This is a 3D map that runs in the browser: real terrain, a 24-hour flood simulation, a timeline you can drag, and arrival times for 15 places from the dam to the Syr Darya. Controls work like Google Earth.
 
@@ -16,7 +16,7 @@ It is a hypothetical scenario built from open data, not a forecast and not an of
 | Sergeli, Tashkent | 4 h 47 min | 2.2 m |
 | Chinaz | 9 h 43 min | 1.7 m |
 
-All places, method and known errors: [charvak.up.railway.app/en/model/](https://charvak.up.railway.app/en/model/)
+All places, method and known errors: [charvak.diyoreg.com/en/model/](https://charvak.diyoreg.com/en/model/)
 
 ## Run it
 

@@ -2,7 +2,9 @@
 // Используется из vite.config.js: и в разработке, и при сборке.
 import fs from 'node:fs'; import path from 'node:path'; import { toCyrl } from './uz-cyrl.mjs'; import { toNew } from './uz-new.mjs';
 const root = path.join(import.meta.dirname, '..'), read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
-export const SITE = 'https://charvak.up.railway.app/', REPO = 'https://github.com/diyoreg/charvak-flood', TG = 'https://t.me/diyoreg', INDEXNOW = 'b7d1f0c94e6a4b7f9a53c2e8d6410f3b';
+export const SITE = 'https://charvak.diyoreg.com/', REPO = 'https://github.com/diyoreg/charvak-flood', TG = 'https://t.me/diyoreg', INDEXNOW = 'b7d1f0c94e6a4b7f9a53c2e8d6410f3b';
+// Счётчик Cloudflare Web Analytics, без cookies. Он принимает данные только со своего адреса, поэтому в разработке и на запасном адресе не загружается.
+const COUNTER = 'b1ec5d9bd70045159f7f5d8dc2a399f9';
 export const LANGS = ['ru', 'en', 'uz', 'uz-new', 'uz-cyrl'];
 const dict = () => Object.fromEntries(LANGS.map((l) => [l, JSON.parse(read(`i18n/${l}.json`))])), places = () => JSON.parse(read('public/data/places.json'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -38,7 +40,8 @@ ${[...new Set(alt.map((a) => a.og))].filter((o) => o !== D.og).map((o) => `<meta
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(D.html.cover)}">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${json(ld(D, all, page))}</script>`;
+<script type="application/ld+json">${json(ld(D, all, page))}</script>
+<script>if (location.hostname === '${new URL(SITE).hostname}') addEventListener('load', () => { const s = document.createElement('script'); s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js'; s.dataset.cfBeacon = '${JSON.stringify({ token: COUNTER, spa: false })}'; document.head.append(s); });</script>`;
 }
 
 function ld(D, all, page) {
